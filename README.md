@@ -4,17 +4,19 @@
 
 ## Install
 
-You can either [download](https://github.com/lipis/flag-icons/archive/main.zip) the whole project as is or install it via npm or Yarn:
+You can either [download](https://github.com/lipis/flag-icons/archive/main.zip) the whole project as is or install it via npm, Yarn or Composer:
 
 ```bash
 npm install flag-icons
 # or
 yarn add flag-icons
+# or
+composer require lipis/flag-icons
 ```
 
 ## Usage
 
-First, you need to import css:
+First, you need to import the CSS:
 
 ```js
 import "/node_modules/flag-icons/css/flag-icons.min.css";
@@ -25,11 +27,11 @@ or use CDN:
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css"
+  href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.6.0/css/flag-icons.min.css"
 />
 ```
 
-or use SASS:
+or use Sass:
 
 ```scss
 @use "node_modules/flag-icons/sass/flag-icons";
@@ -40,19 +42,23 @@ or use SASS:
   $flag-icons-path: "node_modules/flag-icons/flags",
 
   // Include only specific country flags
-  $flag-icons-included-countries: ("gr", "de", "gb")
+  $flag-icons-included-countries: (
+    "gr",
+    "de",
+    "gb",
+  )
 );
 ```
 
 You can find all available variables in [`sass/_variables.scss`](sass/_variables.scss).
 
-For using the flags inline with text add the classes `.fi` and `.fi-xx` (where `xx` is the [ISO 3166-1-alpha-2 code](https://www.iso.org/obp/ui/#search/code/) of a country) to an empty `<span>`. If you want to have a squared version flag then add the class `fis` as well. Example:
+For using the flags inline with text add the classes `.fi` and `.fi-xx` (where `xx` is the [ISO 3166-1-alpha-2 code](https://www.iso.org/obp/ui/#search/code/) of a country) to an empty `<span>`. If you want to have a squared version flag then add the class `fis` as well. For example:
 
 ```html
 <span class="fi fi-gr"></span> <span class="fi fi-gr fis"></span>
 ```
 
-You could also apply this to any element, but in that case you'll have to use the `fib` instead of `fi` and you're set. This will add the correct background with the following CSS properties:
+You could also apply this to any element, but in that case you'll have to use `fib` instead of `fi` and you're set. This will add the correct background with the following CSS properties:
 
 ```css
 background-size: contain;
@@ -60,25 +66,42 @@ background-position: 50%;
 background-repeat: no-repeat;
 ```
 
-Which means that the flag is just going to appear in the middle of an element, so you will have to set manually the correct size of 4 by 3 ratio or if it's squared add also the `flag-icon-squared` class.
+This means the flag will appear in the middle of the element, so you will have to set the correct size manually: a 4:3 ratio, or 1:1 if you also add the `fis` class.
+
+## Country data
+
+The package also ships [`country.json`](country.json), a list of every flag with its code, name, capital, continent, whether the code is an official ISO 3166-1 code, and the paths to its `4x3` and `1x1` SVGs.
 
 ## Development
 
-Run the `yarn` to install the dependencies after cloning the project and you'll be able to:
+Run `yarn` to install the dependencies after cloning the project, and then you'll be able to:
 
-To build `*.scss` files
-
-```bash
-$ yarn build
-```
-
-To serve it on `localhost:8000`
+Build the `*.scss` files into `css/`
 
 ```bash
-$ yarn start
+yarn build
 ```
 
-To have only specific countries in the css file, edit the `$flag-icons-included-countries` list in [`sass/_variables.scss`](https://github.com/lipis/flag-icons/blob/main/sass/_variables.scss) and build it again.
+Serve the demo on `localhost:8000`
+
+```bash
+yarn start
+```
+
+Check the formatting with Prettier (`yarn fix` fixes it)
+
+```bash
+yarn test
+```
+
+Optimize a flag after adding or changing it
+
+```bash
+yarn svgo flags/4x3/xx.svg
+yarn ids
+```
+
+To have only specific countries in the CSS file, edit the `$flag-icons-included-countries` list in [`sass/_variables.scss`](sass/_variables.scss) and build it again.
 
 ## Credits
 
