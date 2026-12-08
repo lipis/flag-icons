@@ -1,3 +1,7 @@
+# Unreleased
+
+- Add CLAUDE.md (#1507)
+
 # 7.6.0
 
 - Fix color bleed in Chrome (#1397)
