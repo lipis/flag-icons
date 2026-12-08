@@ -2,6 +2,7 @@
 
 - Add CLAUDE.md (#1507)
 - Update the README (#1506)
+- Update dependencies except svgo (#1508)
 
 # 7.6.0
 

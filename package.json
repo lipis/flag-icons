@@ -16,8 +16,8 @@
   ],
   "devDependencies": {
     "http-server": "14.1.1",
-    "prettier": "3.10.1",
-    "sass": "1.89.2",
+    "prettier": "3.10.2",
+    "sass": "1.109.0",
     "svgo": "3.3.5"
   },
   "scripts": {
