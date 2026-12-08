@@ -1,3 +1,7 @@
+# Unreleased
+
+- Update the README (#PR)
+
 # 7.6.0
 
 - Fix color bleed in Chrome (#1397)
