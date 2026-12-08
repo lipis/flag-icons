@@ -83,8 +83,8 @@
     <use xlink:href="#fk-l" width="992.1" height="496.1" transform="translate(0 5.5)"/>
   </g>
   <path fill="#012169" d="M0 0h320v240H0z"/>
-  <path fill="#FFF" d="M0 0h40l280 210v30h-40L0 30Zm280 0h40v30L40 240H0v-30Z"/>
-  <path fill="#C8102E" d="M186.7 120 320 220v20L160 120ZM160 140 26.7 240H0l160-120ZM0 0l160 120h-26.7L0 20Zm293.3 0H320L160 120v-20Z"/>
-  <path fill="#FFF" d="M120 0v240h80V0zM0 80v80h320V80z"/>
-  <path fill="#C8102E" d="M136 0v240h48V0zM0 96v48h320V96z"/>
+  <path fill="#fff" d="M0 0h40l280 210v30h-40L0 30Zm280 0h40v30L40 240H0v-30Z"/>
+  <path fill="#c8102e" d="M186.7 120 320 220v20L160 120ZM160 140 26.7 240H0l160-120ZM0 0l160 120h-26.7L0 20Zm293.3 0H320L160 120v-20Z"/>
+  <path fill="#fff" d="M120 0v240h80V0zM0 80v80h320V80z"/>
+  <path fill="#c8102e" d="M136 0v240h48V0zM0 96v48h320V96z"/>
 </svg>

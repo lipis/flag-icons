@@ -1,5 +1,6 @@
 # Unreleased
 
+- Update svgo to 4.1.0 and re-optimize all flags with multipass (#1516)
 - Fix the Union Jack in all flags that use it to match the new United Kingdom flag (#1519)
 - Update the Belize flag to the 2019 standardized design (#1515)
 - Fix the United Kingdom flag geometry (#1514)

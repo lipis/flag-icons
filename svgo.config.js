@@ -17,7 +17,7 @@ module.exports = {
     },
     "convertStyleToAttrs",
     "removeDimensions",
-    "removeScriptElement",
+    "removeScripts",
     "removeStyleElement",
     "sortAttrs",
   ],
