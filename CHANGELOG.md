@@ -1,5 +1,6 @@
 # Unreleased
 
+- Update the Norway, Svalbard, Bouvet Island, South Sudan, Vatican City, Honduras and North Korea flags (#1520)
 - Document the Angular esbuild duplicate file workaround (#1518)
 - Update svgo to 4.1.0 and re-optimize all flags with multipass (#1516)
 - Fix the Union Jack in all flags that use it to match the new United Kingdom flag (#1519)
