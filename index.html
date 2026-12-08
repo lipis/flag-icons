@@ -4,6 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>flag-icons: Free Country Flags in SVG</title>
+    <meta
+      name="description"
+      content="A curated collection of all country flags in SVG, in 4:3 and 1:1, with CSS classes for easy use. Free and MIT licensed."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#2b8a3e" />
 
     <!-- Google tag (gtag.js) -->
     <script
@@ -34,869 +40,1292 @@
     <link rel="canonical" href="https://flagicons.lipis.dev" />
     <link rel="icon" href="/favicon.ico" />
 
-    <!-- Main styles -->
+    <link href="./css/flag-icons.min.css" rel="stylesheet" />
+
     <style>
       :root {
-        --primary: #2b8a3e;
-        --primary-dark: #2f9e44;
-        --primary-light: #51cf66;
-        --primary-ultra-light: #e6fcf5;
-        --secondary: #d9480f;
-        --secondary-light: #fd7e14;
-        --dark: #212529;
-        --light: #f8f9fa;
-        --gray: #495057;
-        --light-gray: #e9ecef;
-        --border-radius: 8px;
-        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        --transition: all 0.2s ease;
+        --brand: #2b8a3e;
+        --brand-strong: #237032;
+        --accent: #e8590c;
+        --bg: #f8f9fa;
+        --surface: #ffffff;
+        --surface-2: #f1f3f5;
+        --text: #212529;
+        --muted: #5c636a;
+        --border: #dee2e6;
+        --ring: rgba(43, 138, 62, 0.35);
+        --radius: 10px;
+        --radius-sm: 6px;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+        --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        --mono:
+          ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
+          "Liberation Mono", monospace;
 
-        /* Code syntax colors */
-        --code-bg: #212529;
+        --code-bg: #1a1d21;
         --code-text: #e9ecef;
-        --code-keyword: #339af0;
-        --code-string: #e8590c;
-        --code-tag: #339af0;
-        --code-attribute: #22b8cf;
-        --code-value: #e8590c;
-        --code-comment: #51cf66;
+        --code-tag: #74c0fc;
+        --code-attr: #66d9e8;
+        --code-value: #ffa94d;
+        --code-keyword: #da77f2;
+        --code-comment: #8ce99a;
       }
 
-      * {
-        margin: 0;
-        padding: 0;
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --brand: #51cf66;
+          --brand-strong: #69db7c;
+          --bg: #121416;
+          --surface: #1b1e22;
+          --surface-2: #24282d;
+          --text: #e9ecef;
+          --muted: #a4abb3;
+          --border: #343a40;
+          --ring: rgba(81, 207, 102, 0.35);
+          --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+          --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+          --code-bg: #0d0f11;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
       }
 
-      body {
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
-          Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-        line-height: 1.5;
-        color: var(--dark);
-        background-color: var(--light);
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
       }
 
-      /* Header */
-      .header {
-        background: linear-gradient(135deg, var(--primary), var(--secondary));
-        color: white;
-        padding: 2.5rem 1rem;
-        margin-bottom: 2rem;
-        text-align: center;
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+        line-height: 1.55;
+        color: var(--text);
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--brand);
+      }
+
+      code,
+      pre {
+        font-family: var(--mono);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+
+      .icon {
+        width: 1em;
+        height: 1em;
+        flex: none;
+        fill: currentColor;
       }
 
       .container {
         width: 100%;
         max-width: 1200px;
         margin: 0 auto;
-        padding: 0 1rem;
+        padding: 0 1.25rem;
       }
 
-      .header h1 {
-        font-size: 2.5rem;
-        margin-bottom: 0.5rem;
-        font-weight: 700;
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
       }
 
-      .header p {
-        font-size: 1.1rem;
-        margin-bottom: 1.5rem;
-        opacity: 0.9;
+      .skip-link {
+        position: absolute;
+        left: 1rem;
+        top: -3rem;
+        z-index: 100;
+        padding: 0.5rem 1rem;
+        background: var(--surface);
+        color: var(--text);
+        border-radius: var(--radius-sm);
       }
 
-      /* Installation box */
-      .install-box {
-        background-color: rgba(0, 0, 0, 0.2);
-        border-radius: var(--border-radius);
-        padding: 0.75rem 1rem;
+      .skip-link:focus {
+        top: 1rem;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        color: #fff;
+        background: linear-gradient(135deg, #2b8a3e 0%, #1e6b30 45%, #d9480f);
+        padding: 1rem 0 3.5rem;
+      }
+
+      .hero::after {
+        /* faint flag mosaic for texture */
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.12) 1px,
+          transparent 1px
+        );
+        background-size: 18px 18px;
+        mask-image: linear-gradient(to bottom, #000, transparent 85%);
+        pointer-events: none;
+      }
+
+      .hero > .container {
+        position: relative;
+        z-index: 1;
+      }
+
+      .topbar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        max-width: 500px;
-        margin: 1.5rem auto;
-        font-family: "SF Mono", "Fira Mono", "Courier New", Courier, monospace;
-        position: relative;
-        overflow: hidden;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
       }
 
-      .install-box code {
-        overflow-x: auto;
-        white-space: nowrap;
-        font-size: 0.9rem;
-        color: white;
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-decoration: none;
+      }
+
+      .brand .fi {
+        font-size: 1.15rem;
+        border-radius: 2px;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+      }
+
+      .topnav {
+        display: flex;
+        gap: 0.25rem;
+      }
+
+      .topnav a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: rgba(255, 255, 255, 0.88);
+        text-decoration: none;
+        font-size: 0.95rem;
+        padding: 0.4rem 0.7rem;
+        border-radius: var(--radius-sm);
+      }
+
+      .topnav a:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .hero-body {
+        max-width: 720px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .hero-flags {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-bottom: 1.25rem;
+        font-size: 1.6rem;
+      }
+
+      .hero-flags .fi {
+        border-radius: 3px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 5vw, 3.1rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.75rem;
+      }
+
+      .hero .lead {
+        font-size: clamp(1rem, 2.2vw, 1.2rem);
+        margin: 0 auto 2rem;
+        max-width: 600px;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .install {
+        max-width: 460px;
+        margin: 0 auto;
+        text-align: left;
       }
 
       .install-tabs {
-        display: flex;
-        justify-content: center;
+        display: inline-flex;
+        gap: 0.25rem;
+        padding: 0.2rem;
         margin-bottom: 0.5rem;
+        background: rgba(0, 0, 0, 0.18);
+        border-radius: 999px;
       }
 
       .install-tab {
-        background: rgba(255, 255, 255, 0.1);
-        border: none;
-        color: white;
-        padding: 0.4rem 1rem;
-        font-size: 0.8rem;
-        cursor: pointer;
-        transition: var(--transition);
-      }
-
-      .install-tab:first-child {
-        border-top-left-radius: var(--border-radius);
-        border-bottom-left-radius: var(--border-radius);
-      }
-
-      .install-tab:last-child {
-        border-top-right-radius: var(--border-radius);
-        border-bottom-right-radius: var(--border-radius);
-      }
-
-      .install-tab.active {
-        background: rgba(255, 255, 255, 0.3);
-        font-weight: 600;
-      }
-
-      .copy-btn {
-        background: transparent;
-        border: none;
-        color: white;
-        cursor: pointer;
-        padding: 0.25rem 0.5rem;
-        font-size: 0.9rem;
-        transition: var(--transition);
-        border-radius: 4px;
-      }
-
-      .copy-btn:hover {
-        background-color: rgba(255, 255, 255, 0.2);
-      }
-
-      /* Usage guide */
-      .usage-btn {
-        background: transparent;
-        border: none;
-        color: rgba(255, 255, 255, 0.8);
-        font-size: 0.85rem;
-        margin-top: 0.5rem;
-        cursor: pointer;
-        text-decoration: underline;
-        transition: var(--transition);
-      }
-
-      .usage-btn:hover {
-        color: white;
-      }
-
-      /* Enhanced Modal */
-      .modal {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.6);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 1000;
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.3s ease;
-      }
-
-      .modal.active {
-        opacity: 1;
-        visibility: visible;
-      }
-
-      .modal-content {
-        background-color: white;
-        border-radius: var(--border-radius);
-        max-width: 700px;
-        width: 90%;
-        max-height: 90vh;
-        overflow-y: auto;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        padding: 2.5rem;
-        position: relative;
-      }
-
-      .modal-close {
-        position: absolute;
-        top: 1.25rem;
-        right: 1.25rem;
+        font: inherit;
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.85);
         background: none;
-        border: none;
-        font-size: 1.5rem;
+        border: 0;
+        padding: 0.25rem 0.8rem;
+        border-radius: 999px;
         cursor: pointer;
-        color: var(--gray);
-        transition: var(--transition);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
       }
 
-      .modal-close:hover {
-        background-color: var(--light-gray);
-        color: var(--dark);
-      }
-
-      .modal-title {
-        font-size: 2rem;
-        margin-bottom: 1.5rem;
-        color: var(--primary);
-        font-weight: 700;
-        border-bottom: 2px solid var(--primary-light);
-        padding-bottom: 0.75rem;
-      }
-
-      .modal-section {
-        margin-bottom: 2rem;
-      }
-
-      .modal-section-title {
-        font-size: 1.25rem;
+      .install-tab[aria-selected="true"] {
+        background: rgba(255, 255, 255, 0.95);
+        color: #1e6b30;
         font-weight: 600;
-        margin-bottom: 1rem;
-        color: var(--dark);
       }
 
-      .modal p {
-        margin-bottom: 1rem;
-        font-size: 1rem;
-        line-height: 1.6;
-      }
-
-      .modal ul {
-        margin-bottom: 1rem;
-        padding-left: 1.5rem;
-      }
-
-      .modal li {
-        margin-bottom: 0.5rem;
-      }
-
-      .inline-code {
-        font-family: "SF Mono", "Fira Mono", "Courier New", Courier, monospace;
-        background-color: var(--light-gray);
-        padding: 0.1rem 0.3rem;
-        border-radius: 3px;
-        font-size: 0.9rem;
-      }
-
-      /* Enhanced code blocks */
-      .code-block {
-        position: relative;
-        background-color: var(--code-bg);
-        border-radius: var(--border-radius);
-        margin: 1rem 0 1.5rem;
-        overflow: hidden;
-      }
-
-      .code-header {
-        background-color: rgba(0, 0, 0, 0.2);
-        padding: 0.5rem 1rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      }
-
-      .code-label {
-        font-size: 0.75rem;
-        color: rgba(255, 255, 255, 0.7);
-        font-weight: 500;
-      }
-
-      .code-copy-btn {
-        background: transparent;
-        border: none;
-        color: rgba(255, 255, 255, 0.7);
-        cursor: pointer;
-        font-size: 0.85rem;
+      .install-box {
         display: flex;
         align-items: center;
-        gap: 0.3rem;
-        padding: 0.2rem 0.5rem;
-        border-radius: 4px;
-        transition: var(--transition);
+        gap: 0.5rem;
+        background: rgba(0, 0, 0, 0.28);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: var(--radius);
+        padding: 0.4rem 0.4rem 0.4rem 1rem;
       }
 
-      .code-copy-btn:hover {
-        background-color: rgba(255, 255, 255, 0.1);
-        color: white;
-      }
-
-      .code-content {
-        padding: 1rem;
+      .install-box code {
+        flex: 1;
         overflow-x: auto;
-        font-family: "SF Mono", "Fira Mono", "Courier New", Courier, monospace;
-        font-size: 0.9rem;
-        line-height: 1.5;
-        color: var(--code-text);
+        white-space: nowrap;
+        font-size: 0.95rem;
+        color: #fff;
       }
 
-      /* Syntax highlighting */
-      .token.keyword {
-        color: var(--code-keyword);
+      .install-box code::before {
+        content: "$ ";
+        opacity: 0.55;
       }
 
-      .token.string {
-        color: var(--code-string);
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font: inherit;
+        font-size: 0.85rem;
+        color: inherit;
+        background: transparent;
+        border: 0;
+        border-radius: var(--radius-sm);
+        padding: 0.45rem 0.6rem;
+        cursor: pointer;
       }
 
-      .token.tag {
-        color: var(--code-tag);
+      .install-box .icon-btn {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.12);
       }
 
-      .token.attribute {
-        color: var(--code-attribute);
+      .install-box .icon-btn:hover {
+        background: rgba(255, 255, 255, 0.22);
       }
 
-      .token.value {
-        color: var(--code-value);
-      }
-
-      .token.comment {
-        color: var(--code-comment);
-        font-style: italic;
-      }
-
-      /* Action buttons */
-      .action-buttons {
-        margin-top: 1.5rem;
+      .actions {
         display: flex;
         justify-content: center;
-        gap: 1rem;
         flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.75rem;
       }
 
       .btn {
         display: inline-flex;
         align-items: center;
-        background-color: rgba(255, 255, 255, 0.9);
-        color: var(--dark);
-        padding: 0.5rem 1rem;
-        border-radius: var(--border-radius);
+        justify-content: center;
+        gap: 0.5rem;
+        font: inherit;
+        font-weight: 600;
+        font-size: 0.95rem;
         text-decoration: none;
-        font-weight: 500;
-        transition: var(--transition);
+        padding: 0.65rem 1.15rem;
+        border-radius: var(--radius);
         border: 1px solid transparent;
+        transition:
+          background-color 0.15s,
+          transform 0.15s,
+          box-shadow 0.15s;
       }
 
-      .btn:hover {
-        background-color: white;
-        box-shadow: var(--shadow);
+      .btn-light {
+        background: #fff;
+        color: #1e6b30;
+      }
+
+      .btn-light:hover {
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
         transform: translateY(-1px);
       }
 
-      .btn i {
-        margin-right: 0.5rem;
-        font-size: 1.1rem;
+      .btn-ghost {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.45);
       }
 
-      /* Search and controls */
-      .controls {
-        margin: 1rem auto 2rem;
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .stats {
         display: flex;
+        justify-content: center;
         flex-wrap: wrap;
-        gap: 1rem;
-        justify-content: space-between;
-        align-items: center;
+        gap: 0.5rem 1.5rem;
+        margin: 2rem 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.85);
       }
 
-      .search-box {
+      .stats strong {
+        color: #fff;
+      }
+
+      /* Toolbar */
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: saturate(1.4) blur(10px);
+        -webkit-backdrop-filter: saturate(1.4) blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .toolbar-inner {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding-block: 0.75rem;
+      }
+
+      .search {
         position: relative;
         flex: 1;
-        min-width: 200px;
-        max-width: 350px;
+        min-width: 0;
       }
 
-      .search-box input {
+      .search .icon {
+        position: absolute;
+        left: 0.85rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      .search input {
         width: 100%;
-        padding: 0.6rem 1rem 0.6rem 2.5rem;
-        border: 1px solid var(--light-gray);
-        border-radius: var(--border-radius);
+        font: inherit;
         font-size: 0.95rem;
-        transition: var(--transition);
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 0.6rem 2.5rem 0.6rem 2.4rem;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
       }
 
-      .search-box input:focus {
+      .search input::placeholder {
+        color: var(--muted);
+      }
+
+      .search input:focus {
         outline: none;
-        border-color: var(--primary);
-        box-shadow: 0 0 0 3px rgba(43, 138, 62, 0.1);
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px var(--ring);
       }
 
-      .search-box i {
+      .search kbd {
         position: absolute;
-        left: 0.8rem;
+        right: 0.7rem;
         top: 50%;
         transform: translateY(-50%);
-        color: var(--gray);
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 0 0.4rem;
+        pointer-events: none;
       }
 
-      /* Continent filter */
-      .filter-dropdown {
-        position: relative;
+      .search input:focus + kbd,
+      .search input:not(:placeholder-shown) + kbd {
+        display: none;
       }
 
-      .filter-btn {
-        display: flex;
-        align-items: center;
-        background-color: white;
-        border: 1px solid var(--light-gray);
-        border-radius: var(--border-radius);
-        padding: 0.6rem 1rem;
+      .select {
+        font: inherit;
         font-size: 0.95rem;
+        color: var(--text);
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 0.6rem 2.2rem 0.6rem 0.9rem;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23868e96'%3E%3Cpath d='M4.4 6.2a.75.75 0 0 1 1.06 0L8 8.74l2.54-2.54a.75.75 0 1 1 1.06 1.06L8.53 10.33a.75.75 0 0 1-1.06 0L4.4 7.26a.75.75 0 0 1 0-1.06Z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.7rem center;
+        background-size: 1rem;
         cursor: pointer;
-        transition: var(--transition);
       }
 
-      .filter-btn:hover {
-        border-color: var(--gray);
+      .select:focus {
+        outline: none;
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px var(--ring);
       }
 
-      .filter-btn i {
-        margin-left: 0.5rem;
+      .segmented {
+        display: inline-flex;
+        padding: 0.2rem;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
       }
 
-      .filter-menu {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        z-index: 10;
-        background-color: white;
-        border-radius: var(--border-radius);
-        box-shadow: var(--shadow);
-        min-width: 200px;
-        margin-top: 0.5rem;
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(-10px);
-        transition: all 0.2s ease;
-      }
-
-      .filter-dropdown.active .filter-menu {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-      }
-
-      .filter-option {
-        padding: 0.6rem 1rem;
-        cursor: pointer;
-        transition: var(--transition);
-      }
-
-      .filter-option:hover {
-        background-color: var(--light);
-      }
-
-      .filter-option.active {
-        background-color: var(--light);
-        color: var(--primary);
-        font-weight: 500;
-      }
-
-      /* Format switch (fixed) */
-      .format-switch {
-        position: fixed;
-        right: 1rem;
-        top: 50%;
-        transform: translateY(-50%);
-        display: flex;
-        flex-direction: column;
-        border: 1px solid var(--light-gray);
-        border-radius: var(--border-radius);
-        overflow: hidden;
-        background-color: white;
-        box-shadow: var(--shadow);
-        z-index: 100;
-      }
-
-      .format-switch button {
-        padding: 0.75rem;
-        background: none;
-        border: none;
-        cursor: pointer;
-        font-size: 0.85rem;
-        font-weight: 500;
-        transition: var(--transition);
-        border-bottom: 1px solid var(--light-gray);
-      }
-
-      .format-switch button:last-child {
-        border-bottom: none;
-      }
-
-      .format-switch button.active {
-        background-color: var(--primary);
-        color: white;
-      }
-
-      /* Flags grid */
-      .section-title {
-        text-align: center;
-        margin: 2rem 0 1.5rem;
-        color: var(--dark);
+      .segmented button {
+        font: inherit;
+        font-size: 0.9rem;
         font-weight: 600;
-        font-size: 1.5rem;
+        color: var(--muted);
+        background: none;
+        border: 0;
+        border-radius: calc(var(--radius) - 3px);
+        padding: 0.4rem 0.8rem;
+        cursor: pointer;
+      }
+
+      .segmented button[aria-pressed="true"] {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* Gallery */
+      .gallery {
+        padding-block: 1.5rem 3rem;
+      }
+
+      .hint {
+        margin: 0 0 1.25rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .group-title {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        font-size: 1.15rem;
+        margin: 1.5rem 0 1rem;
+      }
+
+      .group-title .count {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--muted);
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0 0.5rem;
+      }
+
+      .group-title small {
+        font-weight: 400;
+        font-size: 0.85rem;
+        color: var(--muted);
       }
 
       .flags-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 1.5rem;
-        padding-bottom: 2rem;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
       }
 
       .flag-card {
-        border-radius: var(--border-radius);
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
         overflow: hidden;
-        background: white;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        transition: var(--transition);
         cursor: pointer;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s,
+          border-color 0.15s;
       }
 
       .flag-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-2px);
         box-shadow: var(--shadow);
+        border-color: color-mix(in srgb, var(--brand) 40%, var(--border));
       }
 
-      .flag-img-container {
+      .flag-media {
         position: relative;
-        width: 100%;
-        padding-top: 75%; /* 4:3 aspect ratio */
-        overflow: hidden;
-        border-bottom: 1px solid var(--light-gray);
+        aspect-ratio: 4 / 3;
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--border);
       }
 
-      .flag-img-square {
-        padding-top: 100%; /* 1:1 aspect ratio */
+      .square .flag-media {
+        aspect-ratio: 1 / 1;
       }
 
-      .flag-img-container img {
-        position: absolute;
-        top: 0;
-        left: 0;
+      .flag-media img {
+        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
       }
 
-      .flag-info {
-        padding: 0.75rem;
+      .flag-copy {
+        position: absolute;
+        right: 0.4rem;
+        bottom: 0.4rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #fff;
+        background: rgba(0, 0, 0, 0.65);
+        padding: 0.2rem 0.5rem;
+        border-radius: 999px;
+        opacity: 0;
+        transform: translateY(4px);
+        transition:
+          opacity 0.15s,
+          transform 0.15s;
       }
 
-      .flag-code {
-        font-weight: 600;
-        font-size: 0.85rem;
-        color: var(--primary);
+      .flag-card:hover .flag-copy,
+      .flag-card:focus-visible .flag-copy {
+        opacity: 1;
+        transform: none;
+      }
+
+      .flag-card.copied .flag-copy {
+        opacity: 1;
+        transform: none;
+        background: var(--brand-strong);
+      }
+
+      .flag-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+        padding: 0.6rem 0.75rem 0.7rem;
+        min-width: 0;
       }
 
       .flag-name {
-        font-size: 0.85rem;
-        color: var(--gray);
+        font-size: 0.9rem;
+        font-weight: 600;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
 
-      /* Copy tooltip */
-      .tooltip {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background-color: rgba(0, 0, 0, 0.8);
-        color: white;
-        padding: 0.5rem 1rem;
-        border-radius: var(--border-radius);
-        font-size: 0.9rem;
-        z-index: 1000;
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 0.3s ease;
+      .flag-code {
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        color: var(--muted);
       }
 
-      /* Responsive */
-      @media (max-width: 768px) {
-        .header h1 {
-          font-size: 2rem;
-        }
+      .empty {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: var(--muted);
+      }
 
-        .flags-grid {
-          grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-          gap: 1rem;
-        }
+      .empty p {
+        margin: 0 0 1rem;
+      }
 
-        .controls {
-          flex-direction: column;
-          align-items: stretch;
-        }
+      .link-btn {
+        font: inherit;
+        color: var(--brand);
+        background: none;
+        border: 0;
+        padding: 0;
+        text-decoration: underline;
+        cursor: pointer;
+      }
 
-        .search-box {
-          max-width: none;
-        }
+      /* Usage */
+      .usage {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 3.5rem 0;
+      }
 
-        .format-switch {
-          position: fixed;
-          top: auto;
-          bottom: 1rem;
-          right: 1rem;
-          transform: none;
-          flex-direction: row;
-        }
+      .usage h2 {
+        font-size: 1.75rem;
+        letter-spacing: -0.01em;
+        margin: 0 0 0.5rem;
+      }
 
-        .format-switch button {
-          border-bottom: none;
-          border-right: 1px solid var(--light-gray);
-          padding: 0.5rem 0.75rem;
-        }
+      .usage .sub {
+        margin: 0 0 2.25rem;
+        color: var(--muted);
+      }
 
-        .format-switch button:last-child {
-          border-right: none;
-        }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 1.5rem;
+      }
 
-        .modal-content {
-          padding: 1.5rem;
-          width: 95%;
+      .step h3 {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1.05rem;
+        margin: 0 0 0.6rem;
+      }
+
+      .step-num {
+        display: inline-grid;
+        place-items: center;
+        width: 1.6rem;
+        height: 1.6rem;
+        font-size: 0.85rem;
+        color: #fff;
+        background: var(--brand-strong);
+        border-radius: 50%;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .step-num {
+          color: #0d0f11;
         }
       }
 
-      @media (max-width: 480px) {
-        .flags-grid {
-          grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-        }
+      .step p {
+        margin: 0 0 0.75rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
 
-        .action-buttons {
-          flex-direction: column;
-          align-items: stretch;
-        }
+      .step p code,
+      .tips code {
+        font-size: 0.85em;
+        color: var(--text);
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        padding: 0.05rem 0.3rem;
+        border-radius: 4px;
+      }
 
-        .btn {
-          justify-content: center;
-        }
+      .code-block {
+        background: var(--code-bg);
+        border-radius: var(--radius);
+        overflow: hidden;
+        margin-bottom: 0.9rem;
+      }
+
+      .code-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.3rem 0.4rem 0.3rem 0.9rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .code-header .icon-btn {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.8rem;
+        text-transform: none;
+        letter-spacing: 0;
+        padding: 0.3rem 0.5rem;
+      }
+
+      .code-header .icon-btn:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .code-block pre {
+        margin: 0;
+        padding: 0.85rem 1rem;
+        overflow-x: auto;
+        font-size: 0.85rem;
+        line-height: 1.6;
+        color: var(--code-text);
+      }
+
+      .t-tag {
+        color: var(--code-tag);
+      }
+      .t-attr {
+        color: var(--code-attr);
+      }
+      .t-val {
+        color: var(--code-value);
+      }
+      .t-kw {
+        color: var(--code-keyword);
+      }
+      .t-com {
+        color: var(--code-comment);
+        font-style: italic;
+      }
+
+      .preview {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1.25rem;
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.9rem;
+        font-size: 0.95rem;
+        background: var(--surface-2);
+        border: 1px dashed var(--border);
+        border-radius: var(--radius);
+      }
+
+      .preview-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--muted);
+      }
+
+      .preview .fib-demo {
+        width: 64px;
+        height: 40px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+      }
+
+      .tips {
+        margin: 2.5rem 0 0;
+        padding: 1.25rem 1.5rem;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+
+      .tips h3 {
+        font-size: 1rem;
+        margin: 0 0 0.5rem;
+      }
+
+      .tips ul {
+        margin: 0;
+        padding-left: 1.2rem;
+        color: var(--muted);
+      }
+
+      .tips li + li {
+        margin-top: 0.35rem;
       }
 
       /* Footer */
       .footer {
-        text-align: center;
-        padding: 2rem 1rem;
-        margin-top: 2rem;
-        background-color: var(--light-gray);
-        color: var(--gray);
+        padding: 2rem 0 2.5rem;
         font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .footer .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+      }
+
+      .footer p {
+        margin: 0;
+      }
+
+      .footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
       }
 
       .footer a {
-        color: var(--primary);
-        text-decoration: none;
+        color: var(--muted);
       }
 
       .footer a:hover {
-        text-decoration: underline;
+        color: var(--brand);
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 1.5rem;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        max-width: calc(100% - 2rem);
+        padding: 0.65rem 1rem;
+        font-size: 0.9rem;
+        color: #fff;
+        background: #212529;
+        border-radius: var(--radius);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        transform: translate(-50%, 12px);
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+        pointer-events: none;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      .toast .icon {
+        color: #8ce99a;
+      }
+
+      .toast code {
+        font-size: 0.85em;
+        color: #ffa94d;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      @media (max-width: 720px) {
+        .topnav .label {
+          display: none;
+        }
+
+        .toolbar-inner {
+          flex-wrap: wrap;
+        }
+
+        .search {
+          flex-basis: 100%;
+        }
+
+        .search kbd {
+          display: none;
+        }
+
+        .select {
+          flex: 1;
+        }
+
+        .flags-grid {
+          grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+          gap: 0.75rem;
+        }
+
+        .steps {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .flags-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+        }
       }
     </style>
-
-    <!-- Bootstrap Icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
-    />
-    <!-- Custom Flag Icons CSS -->
-    <link href="./css/flag-icons.min.css" rel="stylesheet" />
   </head>
   <body>
-    <header class="header">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-github" viewBox="0 0 16 16">
+        <path
+          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+        />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 16 16">
+        <path
+          d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Zm2-.75a.75.75 0 0 0-.75.75v8c0 .41.34.75.75.75h6c.41 0 .75-.34.75-.75V2a.75.75 0 0 0-.75-.75H6ZM2 4.5a.75.75 0 0 1 .75.75v8.5c0 .41.34.75.75.75H10a.75.75 0 0 1 0 1.5H3.5A2.25 2.25 0 0 1 1.25 13.75v-8.5A.75.75 0 0 1 2 4.5Z"
+        />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 16 16">
+        <path
+          d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"
+        />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 16 16">
+        <path
+          d="M10.68 11.74a6 6 0 1 1 1.06-1.06l3.04 3.04a.75.75 0 1 1-1.06 1.06l-3.04-3.04ZM11.5 7a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0Z"
+        />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 16 16">
+        <path
+          d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .14.11.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14H2.75ZM7.25 7.69V1.75a.75.75 0 0 1 1.5 0v5.94l1.97-1.97a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 6.78a.75.75 0 0 1 1.06-1.06l1.97 1.97Z"
+        />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 16 16">
+        <path
+          d="M0 1.75A.75.75 0 0 1 .75 1h4.25c1.2 0 2.27.59 2.92 1.5A3.6 3.6 0 0 1 10.84 1h4.41a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.71c-.97 0-1.84.6-2.18 1.5a.75.75 0 0 1-1.42 0A2.33 2.33 0 0 0 4.76 13H.75a.75.75 0 0 1-.75-.75V1.75Zm8.75 10.04A3.83 3.83 0 0 1 11.04 11.5h4.21v-9h-4.41a2.09 2.09 0 0 0-2.09 2.09v7.2Zm-1.5-.01v-7.2A2.07 2.07 0 0 0 5 2.5H1.5v9h3.26c.9 0 1.77.1 2.49.28Z"
+        />
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#flags">Skip to flags</a>
+
+    <header class="hero">
       <div class="container">
-        <h1>Flag Icons</h1>
-        <p>
-          A curated collection of all country flags in SVG — plus the CSS for
-          easier integration
-        </p>
-
-        <div class="install-tabs">
-          <button class="install-tab active" data-tab="npm">npm</button>
-          <button class="install-tab" data-tab="yarn">yarn</button>
+        <div class="topbar">
+          <a class="brand" href="/">
+            <span class="fi fi-gr" aria-hidden="true"></span> flag-icons
+          </a>
+          <nav class="topnav" aria-label="Main">
+            <a href="#usage">
+              <svg class="icon" aria-hidden="true"><use href="#i-book" /></svg>
+              <span class="label">Usage</span>
+            </a>
+            <a href="https://github.com/lipis/flag-icons">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-github" />
+              </svg>
+              <span class="label">GitHub</span>
+            </a>
+          </nav>
         </div>
 
-        <div class="install-box">
-          <code id="install-command">npm install flag-icons</code>
-          <button class="copy-btn" data-copy="npm install flag-icons">
-            <i class="bi bi-clipboard"></i>
-          </button>
-        </div>
+        <div class="hero-body">
+          <div class="hero-flags" aria-hidden="true">
+            <span class="fi fi-br"></span>
+            <span class="fi fi-jp"></span>
+            <span class="fi fi-za"></span>
+            <span class="fi fi-ca"></span>
+            <span class="fi fi-in"></span>
+            <span class="fi fi-se"></span>
+          </div>
+          <h1>Every country flag, in SVG</h1>
+          <p class="lead">
+            A curated collection of all country flags in SVG, plus the CSS to
+            drop them into any project with a single class.
+          </p>
 
-        <button class="usage-btn">How to use?</button>
+          <div class="install">
+            <div
+              class="install-tabs"
+              role="tablist"
+              aria-label="Package manager"
+            >
+              <button
+                class="install-tab"
+                role="tab"
+                aria-selected="true"
+                data-cmd="npm install flag-icons"
+              >
+                npm
+              </button>
+              <button
+                class="install-tab"
+                role="tab"
+                aria-selected="false"
+                data-cmd="yarn add flag-icons"
+              >
+                yarn
+              </button>
+              <button
+                class="install-tab"
+                role="tab"
+                aria-selected="false"
+                data-cmd="composer require lipis/flag-icons"
+              >
+                composer
+              </button>
+            </div>
+            <div class="install-box">
+              <code id="install-command">npm install flag-icons</code>
+              <button
+                class="icon-btn"
+                id="install-copy"
+                aria-label="Copy install command"
+              >
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-copy" />
+                </svg>
+              </button>
+            </div>
+          </div>
 
-        <div class="action-buttons">
-          <a href="https://github.com/lipis/flag-icons" class="btn">
-            <i class="bi bi-github"></i> View on GitHub
-          </a>
-          <a
-            href="https://github.com/lipis/flag-icons/archive/main.zip"
-            class="btn"
-          >
-            <i class="bi bi-cloud-arrow-down"></i> Download Flags
-          </a>
+          <div class="actions">
+            <a class="btn btn-light" href="#flags">Browse the flags</a>
+            <a class="btn btn-ghost" href="#usage">
+              <svg class="icon" aria-hidden="true"><use href="#i-book" /></svg>
+              How to use
+            </a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/lipis/flag-icons/archive/main.zip"
+            >
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-download" />
+              </svg>
+              Download ZIP
+            </a>
+          </div>
+
+          <ul class="stats">
+            <li><strong id="stat-total">270+</strong> flags</li>
+            <li><strong>4:3</strong> and <strong>1:1</strong> formats</li>
+            <li><strong>MIT</strong> licensed</li>
+          </ul>
         </div>
       </div>
     </header>
 
-    <main class="container">
-      <div class="controls">
-        <div class="search-box" role="search">
-          <i class="bi bi-search"></i>
-          <input type="search" id="search-flag" placeholder="Search flags..." />
+    <div class="toolbar">
+      <div class="container toolbar-inner">
+        <div class="search" role="search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+          <label class="visually-hidden" for="search-flag">Search flags</label>
+          <input
+            type="search"
+            id="search-flag"
+            placeholder="Search by country, code or capital"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <kbd aria-hidden="true">/</kbd>
         </div>
-
-        <div class="filter-dropdown">
-          <button class="filter-btn">
-            All Continents <i class="bi bi-chevron-down"></i>
+        <label class="visually-hidden" for="filter-continent">Continent</label>
+        <select id="filter-continent" class="select">
+          <option value="all">All continents</option>
+          <option value="Africa">Africa</option>
+          <option value="Antarctica">Antarctica</option>
+          <option value="Asia">Asia</option>
+          <option value="Europe">Europe</option>
+          <option value="North America">North America</option>
+          <option value="Oceania">Oceania</option>
+          <option value="South America">South America</option>
+          <option value="non-iso">Other flags</option>
+        </select>
+        <div class="segmented" role="group" aria-label="Flag format">
+          <button type="button" data-format="4x3" aria-pressed="true">
+            4:3
           </button>
-          <div class="filter-menu">
-            <div class="filter-option active" data-filter="all">
-              All Continents
-            </div>
-            <div class="filter-option" data-filter="Africa">Africa</div>
-            <div class="filter-option" data-filter="Asia">Asia</div>
-            <div class="filter-option" data-filter="Europe">Europe</div>
-            <div class="filter-option" data-filter="North America">
-              North America
-            </div>
-            <div class="filter-option" data-filter="Oceania">Oceania</div>
-            <div class="filter-option" data-filter="South America">
-              South America
-            </div>
-            <div class="filter-option" data-filter="Antarctica">Antarctica</div>
-            <div class="filter-option" data-filter="non-iso">Non-ISO Flags</div>
-          </div>
+          <button type="button" data-format="1x1" aria-pressed="false">
+            1:1
+          </button>
         </div>
       </div>
-
-      <h2 class="section-title">ISO 3166-1-alpha-2 Flags</h2>
-      <div id="iso-flags" class="flags-grid"></div>
-
-      <h2 class="section-title">Other Flags</h2>
-      <div id="non-iso-flags" class="flags-grid"></div>
-    </main>
-
-    <div class="format-switch">
-      <button id="format-4x3" class="active" title="4:3 format">4:3</button>
-      <button id="format-1x1" title="1:1 format">1:1</button>
     </div>
 
-    <div id="copy-tooltip" class="tooltip">Copied to clipboard!</div>
+    <main id="flags" class="gallery container">
+      <p class="hint" id="results-status" aria-live="polite">
+        Click any flag to copy its HTML.
+      </p>
 
-    <!-- Enhanced Usage Modal -->
-    <div id="usage-modal" class="modal">
-      <div class="modal-content">
-        <button class="modal-close"><i class="bi bi-x-lg"></i></button>
-        <h3 class="modal-title">How to use flag-icons</h3>
+      <section id="iso-section" aria-labelledby="iso-title">
+        <h2 class="group-title" id="iso-title">
+          Countries <small>ISO 3166-1 alpha-2</small>
+          <span class="count" id="iso-count"></span>
+        </h2>
+        <ul id="iso-flags" class="flags-grid"></ul>
+      </section>
 
-        <div class="modal-section">
-          <h4 class="modal-section-title">1. Import the CSS</h4>
-          <p>
-            First, include the CSS in your project using one of these methods:
-          </p>
+      <section id="non-iso-section" aria-labelledby="non-iso-title">
+        <h2 class="group-title" id="non-iso-title">
+          Other flags <small>regions and organizations</small>
+          <span class="count" id="non-iso-count"></span>
+        </h2>
+        <ul id="non-iso-flags" class="flags-grid"></ul>
+      </section>
 
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-label">JavaScript / Module</span>
-              <button
-                class="code-copy-btn"
-                data-code='import "flag-icons/css/flag-icons.min.css";'
-              >
-                <i class="bi bi-clipboard"></i> Copy
-              </button>
+      <div class="empty" id="empty-state" hidden>
+        <p>No flags match <strong id="empty-query"></strong>.</p>
+        <button class="link-btn" id="clear-filters" type="button">
+          Clear search and filters
+        </button>
+      </div>
+    </main>
+
+    <section id="usage" class="usage" aria-labelledby="usage-title">
+      <div class="container">
+        <h2 id="usage-title">How to use</h2>
+        <p class="sub">Add flags to your page in three steps.</p>
+
+        <div class="steps">
+          <div class="step">
+            <h3><span class="step-num">1</span> Include the CSS</h3>
+            <p>Import it from the package, or load it from the CDN.</p>
+
+            <div class="code-block">
+              <div class="code-header">
+                <span>JavaScript</span>
+                <button
+                  class="icon-btn"
+                  data-copy='import "flag-icons/css/flag-icons.min.css";'
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-copy" /></svg
+                  >Copy
+                </button>
+              </div>
+              <pre><span class="t-kw">import</span> <span class="t-val">"flag-icons/css/flag-icons.min.css"</span>;</pre>
             </div>
-            <div class="code-content">
-              <pre><span class="token keyword">import</span> <span class="token string">"flag-icons/css/flag-icons.min.css"</span>;</pre>
+
+            <div class="code-block">
+              <div class="code-header">
+                <span>HTML · CDN</span>
+                <button
+                  class="icon-btn"
+                  data-copy='<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.6.0/css/flag-icons.min.css" />'
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-copy" /></svg
+                  >Copy
+                </button>
+              </div>
+              <pre><span class="t-tag">&lt;link</span> <span class="t-attr">rel</span>=<span class="t-val">"stylesheet"</span>
+  <span class="t-attr">href</span>=<span class="t-val">"https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.6.0/css/flag-icons.min.css"</span> <span class="t-tag">/&gt;</span></pre>
             </div>
           </div>
 
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-label">HTML / CDN</span>
-              <button
-                class="code-copy-btn"
-                data-code='<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css" />'
-              >
-                <i class="bi bi-clipboard"></i> Copy
-              </button>
+          <div class="step">
+            <h3><span class="step-num">2</span> Add a flag</h3>
+            <p>
+              Put <code>fi</code> and <code>fi-xx</code> on an empty
+              <code>&lt;span&gt;</code>, where <code>xx</code> is the country's
+              ISO 3166-1 alpha-2 code. Add <code>fis</code> for a square flag.
+            </p>
+
+            <div class="code-block">
+              <div class="code-header">
+                <span>HTML</span>
+                <button
+                  class="icon-btn"
+                  data-copy='<span class="fi fi-gr"></span> <span class="fi fi-gr fis"></span>'
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-copy" /></svg
+                  >Copy
+                </button>
+              </div>
+              <pre><span class="t-tag">&lt;span</span> <span class="t-attr">class</span>=<span class="t-val">"fi fi-gr"</span><span class="t-tag">&gt;&lt;/span&gt;</span>
+<span class="t-tag">&lt;span</span> <span class="t-attr">class</span>=<span class="t-val">"fi fi-gr fis"</span><span class="t-tag">&gt;&lt;/span&gt;</span></pre>
             </div>
-            <div class="code-content">
-              <pre><span class="token tag">&lt;<span class="token attribute">link</span> <span class="token attribute">rel</span>=<span class="token value">"stylesheet"</span>
-<span class="token attribute">href</span>=<span class="token value">"https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css"</span> /&gt;</span></pre>
+
+            <div class="preview">
+              <span class="preview-label">Result</span>
+              <span><span class="fi fi-gr"></span> Greece</span>
+              <span><span class="fi fi-gr fis"></span> Greece</span>
+            </div>
+          </div>
+
+          <div class="step">
+            <h3><span class="step-num">3</span> Or use it as a background</h3>
+            <p>
+              Add <code>fib</code> and <code>fi-xx</code> to any element to fill
+              it with the flag. It is scaled to fit and centered.
+            </p>
+
+            <div class="code-block">
+              <div class="code-header">
+                <span>HTML</span>
+                <button
+                  class="icon-btn"
+                  data-copy='<div class="fib fi-gr" style="width: 64px; height: 40px"></div>'
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-copy" /></svg
+                  >Copy
+                </button>
+              </div>
+              <pre><span class="t-tag">&lt;div</span> <span class="t-attr">class</span>=<span class="t-val">"fib fi-gr"</span> <span class="t-attr">style</span>=<span class="t-val">"width: 64px; height: 40px"</span><span class="t-tag">&gt;&lt;/div&gt;</span></pre>
+            </div>
+
+            <div class="preview">
+              <span class="preview-label">Result</span>
+              <div class="fib fi-gr fib-demo"></div>
             </div>
           </div>
         </div>
 
-        <div class="modal-section">
-          <h4 class="modal-section-title">2. Use in your HTML</h4>
-          <p>
-            Add the classes <code class="inline-code">.fi</code> and
-            <code class="inline-code">.fi-xx</code> to an empty span to display
-            a flag inline. Replace <code class="inline-code">xx</code> with the
-            ISO 3166-1-alpha-2 code of the country.
-          </p>
-
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-label">Standard 4:3 format</span>
-              <button class="code-copy-btn" id="copy-standard-code">
-                <i class="bi bi-clipboard"></i> Copy
-              </button>
-            </div>
-            <div class="code-content">
-              <pre><span class="token tag">&lt;<span class="token attribute">span</span> <span class="token attribute">class</span>=<span class="token value">"fi fi-us"</span>&gt;</span><span class="token tag">&lt;/<span class="token attribute">span</span>&gt;</span> United States</pre>
-            </div>
-          </div>
-
-          <p>
-            For square format flags, add the
-            <code class="inline-code">fis</code> class:
-          </p>
-
-          <div class="code-block">
-            <div class="code-header">
-              <span class="code-label">Square 1:1 format</span>
-              <button class="code-copy-btn" id="copy-square-code">
-                <i class="bi bi-clipboard"></i> Copy
-              </button>
-            </div>
-            <div class="code-content">
-              <pre><span class="token tag">&lt;<span class="token attribute">span</span> <span class="token attribute">class</span>=<span class="token value">"fi fi-us fis"</span>&gt;</span><span class="token tag">&lt;/<span class="token attribute">span</span>&gt;</span> United States</pre>
-            </div>
-          </div>
-        </div>
-
-        <div class="modal-section">
-          <h4 class="modal-section-title">3. Tips</h4>
+        <div class="tips">
+          <h3>Good to know</h3>
           <ul>
-            <li>Click on any flag on this page to copy its HTML code</li>
             <li>
-              For applying flags as backgrounds, use the
-              <code class="inline-code">fib</code> class
+              Click any flag above to copy its HTML in the current format.
             </li>
             <li>
-              All flags are available in both 4:3 and 1:1 (square) formats
+              Using Sass? Import only the flags you need with
+              <code>$flag-icons-included-countries</code>. See the
+              <a href="https://github.com/lipis/flag-icons#usage">README</a>.
             </li>
             <li>
-              Use the built-in search and filter functionality to find specific
-              flags
+              Prefer plain images? Every flag is a standalone SVG in
+              <code>flags/4x3/</code> and <code>flags/1x1/</code>.
             </li>
           </ul>
         </div>
       </div>
-    </div>
+    </section>
 
     <footer class="footer">
       <div class="container">
@@ -905,331 +1334,265 @@
           <a href="https://github.com/lipis/flag-icons/blob/main/LICENSE"
             >MIT License</a
           >
-          by <a href="https://github.com/lipis">Panayiotis Lipiridis</a>
+          by <a href="https://github.com/lipis">Panayiotis Lipiridis</a>.
         </p>
+        <nav aria-label="Footer">
+          <a href="https://github.com/lipis/flag-icons">GitHub</a>
+          <a href="https://www.npmjs.com/package/flag-icons">npm</a>
+          <a href="https://github.com/lipis/flag-icons/blob/main/CHANGELOG.md"
+            >Changelog</a
+          >
+          <a href="https://github.com/lipis/flag-icons/issues">Report a flag</a>
+        </nav>
       </div>
     </footer>
 
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+      <span>Copied</span>
+      <code id="toast-text"></code>
+    </div>
+
     <script>
-      // Utility functions
-      const loadJSON = (path) => {
-        return fetch(path)
-          .then((response) => response.json())
-          .catch((error) => console.error("Error loading JSON:", error));
-      };
+      const $ = (sel) => document.querySelector(sel);
 
-      // DOM elements
-      const isoFlagsGrid = document.getElementById("iso-flags");
-      const nonIsoFlagsGrid = document.getElementById("non-iso-flags");
-      const searchInput = document.getElementById("search-flag");
-      const format4x3Btn = document.getElementById("format-4x3");
-      const format1x1Btn = document.getElementById("format-1x1");
-      const copyTooltip = document.getElementById("copy-tooltip");
-      const installTabs = document.querySelectorAll(".install-tab");
-      const installCommand = document.getElementById("install-command");
-      const copyBtn = document.querySelector(".copy-btn");
-      const usageBtn = document.querySelector(".usage-btn");
-      const usageModal = document.getElementById("usage-modal");
-      const modalClose = document.querySelector(".modal-close");
-      const filterBtn = document.querySelector(".filter-btn");
-      const filterDropdown = document.querySelector(".filter-dropdown");
-      const filterOptions = document.querySelectorAll(".filter-option");
-      const codeBlockCopyBtns = document.querySelectorAll(".code-copy-btn");
+      const isoGrid = $("#iso-flags");
+      const nonIsoGrid = $("#non-iso-flags");
+      const isoSection = $("#iso-section");
+      const nonIsoSection = $("#non-iso-section");
+      const searchInput = $("#search-flag");
+      const continentSelect = $("#filter-continent");
+      const formatButtons = document.querySelectorAll("[data-format]");
+      const status = $("#results-status");
+      const emptyState = $("#empty-state");
+      const toast = $("#toast");
+      const toastText = $("#toast-text");
 
-      // State
-      let currentFormat = "4x3";
-      let allFlags = [];
-      let tooltipTimeout;
-      let currentFilter = "all";
-      let installCommands = {
-        npm: "npm install flag-icons",
-        yarn: "yarn add flag-icons",
-      };
-      // Create flag card element
-      const createFlagCard = (country) => {
-        const card = document.createElement("div");
-        card.classList.add("flag-card");
-        card.dataset.code = country.code;
-        card.dataset.continent = country.continent || "non-iso";
+      const FORMAT_KEY = "flag-icons:format";
+      let format = localStorage.getItem(FORMAT_KEY) === "1x1" ? "1x1" : "4x3";
+      let flags = [];
+      let toastTimer;
 
-        const imgContainer = document.createElement("div");
-        imgContainer.classList.add("flag-img-container");
-
-        const imgSquareContainer = document.createElement("div");
-        imgSquareContainer.classList.add(
-          "flag-img-container",
-          "flag-img-square",
-        );
-        imgSquareContainer.style.display = "none";
-
-        const img4x3 = document.createElement("img");
-        img4x3.src = country.flag_4x3;
-        img4x3.alt = `Flag of ${country.name}`;
-        img4x3.loading = "lazy"; // Lazy loading for performance
-
-        const img1x1 = document.createElement("img");
-        img1x1.src = country.flag_1x1;
-        img1x1.alt = `Flag of ${country.name}`;
-        img1x1.loading = "lazy";
-
-        const info = document.createElement("div");
-        info.classList.add("flag-info");
-
-        const code = document.createElement("div");
-        code.classList.add("flag-code");
-        code.textContent = country.code;
-
-        const name = document.createElement("div");
-        name.classList.add("flag-name");
-        name.textContent = country.name;
-        name.title = country.name;
-
-        imgContainer.appendChild(img4x3);
-        imgSquareContainer.appendChild(img1x1);
-        info.appendChild(code);
-        info.appendChild(name);
-
-        card.appendChild(imgContainer);
-        card.appendChild(imgSquareContainer);
-        card.appendChild(info);
-
-        // Add click event to copy the flag code
-        card.addEventListener("click", () => {
-          const format = currentFormat === "4x3" ? "" : " fis";
-          const htmlCode = `<span class="fi fi-${country.code}${format}"></span>`;
-
-          navigator.clipboard
-            .writeText(htmlCode)
-            .then(() => showCopyTooltip())
-            .catch((err) => console.error("Could not copy text: ", err));
-        });
-
-        return card;
-      };
-
-      // Show tooltip when copying
-      const showCopyTooltip = () => {
-        clearTimeout(tooltipTimeout);
-        copyTooltip.style.opacity = "1";
-
-        tooltipTimeout = setTimeout(() => {
-          copyTooltip.style.opacity = "0";
-        }, 2000);
-      };
-
-      const setupCopyButtons = () => {
-        document.getElementById("copy-standard-code").dataset.code =
-          `<span class="fi fi-us"></span> United States`;
-        document.getElementById("copy-square-code").dataset.code =
-          `<span class="fi fi-us fis"></span> United States`;
-      };
-
-      // Filter flags based on search input and continent
-      const filterFlags = () => {
-        const searchTerm = searchInput.value.toLowerCase();
-
-        allFlags.forEach((flag) => {
-          const isSearchMatch =
-            flag.country.name.toLowerCase().includes(searchTerm) ||
-            flag.country.code.toLowerCase().includes(searchTerm);
-
-          const isFilterMatch =
-            currentFilter === "all" ||
-            (currentFilter === "non-iso" && !flag.country.iso) ||
-            flag.country.continent === currentFilter;
-
-          flag.element.style.display =
-            isSearchMatch && isFilterMatch ? "" : "none";
-        });
-      };
-
-      // Switch between 4:3 and 1:1 formats
-      const switchFormat = (format) => {
-        currentFormat = format;
-
-        if (format === "4x3") {
-          format4x3Btn.classList.add("active");
-          format1x1Btn.classList.remove("active");
-
-          document
-            .querySelectorAll(".flag-img-container:not(.flag-img-square)")
-            .forEach((el) => {
-              el.style.display = "block";
-            });
-
-          document.querySelectorAll(".flag-img-square").forEach((el) => {
-            el.style.display = "none";
+      const track = (action, label) => {
+        if (typeof gtag === "function") {
+          gtag("event", action, {
+            event_category: "flags",
+            event_label: label,
           });
-
-          // Google Analytics tracking
-          if (typeof gtag !== "undefined") {
-            gtag("event", "switch", {
-              event_category: "flags",
-              event_label: "4x3",
-            });
-          }
-        } else {
-          format1x1Btn.classList.add("active");
-          format4x3Btn.classList.remove("active");
-
-          document
-            .querySelectorAll(".flag-img-container:not(.flag-img-square)")
-            .forEach((el) => {
-              el.style.display = "none";
-            });
-
-          document.querySelectorAll(".flag-img-square").forEach((el) => {
-            el.style.display = "block";
-          });
-
-          // Google Analytics tracking
-          if (typeof gtag !== "undefined") {
-            gtag("event", "switch", {
-              event_category: "flags",
-              event_label: "1x1",
-            });
-          }
         }
       };
 
-      // Switch installation command
-      const switchInstallCommand = (type) => {
-        installCommand.textContent = installCommands[type];
-        copyBtn.dataset.copy = installCommands[type];
+      const copy = async (text) => {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const area = document.createElement("textarea");
+          area.value = text;
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          area.remove();
+        }
+        toastText.textContent = text;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      };
 
-        installTabs.forEach((tab) => {
-          if (tab.dataset.tab === type) {
-            tab.classList.add("active");
-          } else {
-            tab.classList.remove("active");
-          }
+      const snippet = (code) =>
+        `<span class="fi fi-${code}${format === "1x1" ? " fis" : ""}"></span>`;
+
+      const createCard = (country) => {
+        const li = document.createElement("li");
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "flag-card";
+        card.title = `Copy HTML for ${country.name}`;
+
+        const media = document.createElement("div");
+        media.className = "flag-media";
+        const img = document.createElement("img");
+        img.alt = "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.src = format === "1x1" ? country.flag_1x1 : country.flag_4x3;
+        const badge = document.createElement("span");
+        badge.className = "flag-copy";
+        badge.setAttribute("aria-hidden", "true");
+        badge.textContent = "Copy";
+        media.append(img, badge);
+
+        const info = document.createElement("span");
+        info.className = "flag-info";
+        const name = document.createElement("span");
+        name.className = "flag-name";
+        name.textContent = country.name;
+        const code = document.createElement("span");
+        code.className = "flag-code";
+        code.textContent = country.code;
+        info.append(name, code);
+
+        card.append(media, info);
+        li.append(card);
+
+        card.addEventListener("click", () => {
+          copy(snippet(country.code));
+          card.classList.add("copied");
+          badge.textContent = "Copied";
+          setTimeout(() => {
+            card.classList.remove("copied");
+            badge.textContent = "Copy";
+          }, 1500);
+          track("copy", country.code);
         });
+
+        return {
+          country,
+          li,
+          img,
+          haystack: [country.name, country.code, country.capital || ""]
+            .join(" ")
+            .normalize("NFD")
+            .replace(/[̀-ͯ]/g, "")
+            .toLowerCase(),
+        };
       };
 
-      // Toggle filter dropdown
-      const toggleFilterDropdown = () => {
-        filterDropdown.classList.toggle("active");
+      const normalize = (s) =>
+        s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+
+      const applyFilters = () => {
+        const term = normalize(searchInput.value);
+        const continent = continentSelect.value;
+        let iso = 0;
+        let other = 0;
+
+        for (const flag of flags) {
+          const { country } = flag;
+          const matchesTerm = !term || flag.haystack.includes(term);
+          const matchesContinent =
+            continent === "all" ||
+            (continent === "non-iso"
+              ? !country.iso
+              : country.continent === continent);
+          const visible = matchesTerm && matchesContinent;
+          flag.li.hidden = !visible;
+          if (visible) country.iso ? iso++ : other++;
+        }
+
+        const total = iso + other;
+        $("#iso-count").textContent = iso;
+        $("#non-iso-count").textContent = other;
+        isoSection.hidden = iso === 0;
+        nonIsoSection.hidden = other === 0;
+        emptyState.hidden = total > 0;
+        $("#empty-query").textContent = searchInput.value.trim()
+          ? `"${searchInput.value.trim()}"`
+          : "these filters";
+
+        const filtered = term || continent !== "all";
+        status.textContent = !total
+          ? `Showing 0 of ${flags.length} flags.`
+          : filtered
+            ? `Showing ${total} of ${flags.length} flags. Click any flag to copy its HTML.`
+            : `${flags.length} flags. Click any flag to copy its HTML.`;
       };
 
-      // Close filter dropdown when clicking outside
-      document.addEventListener("click", (e) => {
-        if (!filterDropdown.contains(e.target)) {
-          filterDropdown.classList.remove("active");
+      const setFormat = (next, fromUser) => {
+        format = next;
+        localStorage.setItem(FORMAT_KEY, next);
+        document.body.classList.toggle("square", next === "1x1");
+        formatButtons.forEach((btn) =>
+          btn.setAttribute("aria-pressed", String(btn.dataset.format === next)),
+        );
+        for (const flag of flags) {
+          flag.img.src =
+            next === "1x1" ? flag.country.flag_1x1 : flag.country.flag_4x3;
+        }
+        if (fromUser) track("switch", next);
+      };
+
+      // Install tabs
+      const installTabs = document.querySelectorAll(".install-tab");
+      installTabs.forEach((tab) =>
+        tab.addEventListener("click", () => {
+          installTabs.forEach((t) =>
+            t.setAttribute("aria-selected", String(t === tab)),
+          );
+          $("#install-command").textContent = tab.dataset.cmd;
+        }),
+      );
+      $("#install-copy").addEventListener("click", () =>
+        copy($("#install-command").textContent),
+      );
+
+      // Code block copy buttons
+      document
+        .querySelectorAll("[data-copy]")
+        .forEach((btn) =>
+          btn.addEventListener("click", () => copy(btn.dataset.copy)),
+        );
+
+      // Filters
+      searchInput.addEventListener("input", applyFilters);
+      continentSelect.addEventListener("change", applyFilters);
+      formatButtons.forEach((btn) =>
+        btn.addEventListener("click", () =>
+          setFormat(btn.dataset.format, true),
+        ),
+      );
+      $("#clear-filters").addEventListener("click", () => {
+        searchInput.value = "";
+        continentSelect.value = "all";
+        applyFilters();
+        searchInput.focus();
+      });
+
+      // "/" focuses search, Escape clears it
+      document.addEventListener("keydown", (e) => {
+        const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(
+          document.activeElement.tagName,
+        );
+        if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (
+          e.key === "Escape" &&
+          document.activeElement === searchInput
+        ) {
+          searchInput.value = "";
+          applyFilters();
         }
       });
 
-      // Copy code from code blocks
-      const copyCode = (btn) => {
-        const code = btn.dataset.code;
-        navigator.clipboard
-          .writeText(code)
-          .then(() => {
-            // Visual feedback
-            const originalText = btn.innerHTML;
-            btn.innerHTML = '<i class="bi bi-check-lg"></i> Copied!';
-
-            setTimeout(() => {
-              btn.innerHTML = originalText;
-            }, 2000);
-          })
-          .catch((err) => console.error("Could not copy text: ", err));
-      };
-
-      // Initialize the application
       const init = async () => {
+        setFormat(format, false);
         try {
-          const countries = await loadJSON("country.json");
-
-          // Sort countries by name
+          const response = await fetch("country.json");
+          const countries = await response.json();
           countries.sort((a, b) => a.name.localeCompare(b.name));
 
-          // Create flag cards
-          countries.forEach((country) => {
-            const card = createFlagCard(country);
-
-            if (country.iso) {
-              isoFlagsGrid.appendChild(card);
-            } else {
-              nonIsoFlagsGrid.appendChild(card);
-            }
-
-            allFlags.push({
-              country,
-              element: card,
-            });
+          const isoFragment = document.createDocumentFragment();
+          const otherFragment = document.createDocumentFragment();
+          flags = countries.map((country) => {
+            const flag = createCard(country);
+            (country.iso ? isoFragment : otherFragment).append(flag.li);
+            return flag;
           });
+          isoGrid.append(isoFragment);
+          nonIsoGrid.append(otherFragment);
 
-          setupCopyButtons();
-
-          // Set up event listeners
-          searchInput.addEventListener("input", filterFlags);
-
-          format4x3Btn.addEventListener("click", () => switchFormat("4x3"));
-          format1x1Btn.addEventListener("click", () => switchFormat("1x1"));
-
-          // Installation tab switching
-          installTabs.forEach((tab) => {
-            tab.addEventListener("click", () => {
-              switchInstallCommand(tab.dataset.tab);
-            });
-          });
-
-          // Copy npm/yarn command
-          copyBtn.addEventListener("click", (e) => {
-            const textToCopy = e.currentTarget.dataset.copy;
-            navigator.clipboard
-              .writeText(textToCopy)
-              .then(() => showCopyTooltip())
-              .catch((err) => console.error("Could not copy text: ", err));
-          });
-
-          // Usage modal
-          usageBtn.addEventListener("click", () => {
-            usageModal.classList.add("active");
-          });
-
-          modalClose.addEventListener("click", () => {
-            usageModal.classList.remove("active");
-          });
-
-          usageModal.addEventListener("click", (e) => {
-            if (e.target === usageModal) {
-              usageModal.classList.remove("active");
-            }
-          });
-
-          // Filter dropdown
-          filterBtn.addEventListener("click", toggleFilterDropdown);
-
-          filterOptions.forEach((option) => {
-            option.addEventListener("click", () => {
-              currentFilter = option.dataset.filter;
-              filterBtn.textContent = option.textContent + " ";
-
-              const icon = document.createElement("i");
-              icon.className = "bi bi-chevron-down";
-              filterBtn.appendChild(icon);
-
-              filterOptions.forEach((opt) => {
-                opt.classList.toggle("active", opt === option);
-              });
-
-              filterFlags();
-              toggleFilterDropdown();
-            });
-          });
-
-          // Code block copy buttons
-          codeBlockCopyBtns.forEach((btn) => {
-            btn.addEventListener("click", () => copyCode(btn));
-          });
+          $("#stat-total").textContent = flags.length;
+          applyFilters();
         } catch (error) {
-          console.error("Error initializing the application:", error);
+          status.textContent = "Could not load the flags. Please refresh.";
+          console.error("Error loading flags:", error);
         }
       };
 
-      // Start the application when the DOM is ready
-      document.addEventListener("DOMContentLoaded", init);
+      init();
     </script>
   </body>
 </html>

@@ -1,5 +1,6 @@
 # Unreleased
 
+- Redesign the demo page with inline usage docs, dark mode and better search (#1509)
 - Add CLAUDE.md (#1507)
 - Update the README (#1506)
 - Update dependencies except svgo (#1508)
