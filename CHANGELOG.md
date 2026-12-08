@@ -1,6 +1,6 @@
 # Unreleased
 
-- Update the README (#PR)
+- Update the README (#1506)
 
 # 7.6.0
 
