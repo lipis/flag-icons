@@ -1,6 +1,7 @@
 # Unreleased
 
 - Add CLAUDE.md (#1507)
+- Update dependencies except svgo (#1508)
 
 # 7.6.0
 
