@@ -1,5 +1,6 @@
 # Unreleased
 
+- Update the Belize flag to the 2019 standardized design (#1515)
 - Update the British Indian Ocean Territory and Diego Garcia flags to the Tudor Crown (#1512)
 - Fix the Nepal and Turkey flags (#1511, #1510)
 - Redesign the demo page with inline usage docs, dark mode and better search (#1509)
