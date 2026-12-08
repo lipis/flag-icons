@@ -1,5 +1,6 @@
 # Unreleased
 
+- Add CLAUDE.md (#1507)
 - Update the README (#1506)
 
 # 7.6.0
