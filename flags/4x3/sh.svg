@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-sh" viewBox="0 0 640 480">
   <path fill="#012169" d="M0 0h640v480H0z"/>
-  <path fill="#FFF" d="M0 0h80l560 420v60h-80L0 60Zm560 0h80v60L80 480H0v-60Z"/>
-  <path fill="#C8102E" d="M373.3 240 640 440v40L320 240ZM320 280 53.3 480H0l320-240ZM0 0l320 240h-53.3L0 40Zm586.7 0H640L320 240v-40Z"/>
-  <path fill="#FFF" d="M240 0v480h160V0zM0 160v160h640V160z"/>
-  <path fill="#C8102E" d="M272 0v480h96V0zM0 192v96h640v-96z"/>
+  <path fill="#fff" d="M0 0h80l560 420v60h-80L0 60Zm560 0h80v60L80 480H0v-60Z"/>
+  <path fill="#c8102e" d="M373.3 240 640 440v40L320 240ZM320 280 53.3 480H0l320-240ZM0 0l320 240h-53.3L0 40Zm586.7 0H640L320 240v-40Z"/>
+  <path fill="#fff" d="M240 0v480h160V0zM0 160v160h640V160z"/>
+  <path fill="#c8102e" d="M272 0v480h96V0zM0 192v96h640v-96z"/>
 </svg>

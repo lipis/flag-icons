@@ -8,7 +8,7 @@
       <use xlink:href="#nz-a" transform="scale(-1 1)"/>
       <use xlink:href="#nz-a" transform="rotate(72 0 0)"/>
       <use xlink:href="#nz-a" transform="rotate(-72 0 0)"/>
-      <use xlink:href="#nz-a" transform="scale(-1 1)rotate(72)"/>
+      <use xlink:href="#nz-a" transform="rotate(108)scale(1 -1)"/>
     </g>
   </defs>
   <path fill="#00247d" fill-rule="evenodd" d="M0 0h640v480H0z"/>

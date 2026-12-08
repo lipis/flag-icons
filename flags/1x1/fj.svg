@@ -116,8 +116,8 @@
     <path fill="none" stroke="#000" stroke-width="2.8" d="M310.2 254v136.4c0 44.6 80.6 71.1 80.6 71.1s80.6-26.5 80.6-71V254z"/>
   </g>
   <path fill="#012169" d="M0 0h256v256H0z"/>
-  <path fill="#FFF" d="M0 0h34l222 222v34h-34L0 34Zm222 0h34v34L34 256H0v-34Z"/>
-  <path fill="#C8102E" d="M150.7 128 256 233.3V256L128 128ZM128 150.7 22.7 256H0l128-128ZM0 0l128 128h-22.7L0 22.7Zm233.3 0H256L128 128v-22.7Z"/>
-  <path fill="#FFF" d="M88 0v256h80V0zM0 88v80h256V88z"/>
-  <path fill="#C8102E" d="M104 0v256h48V0zM0 104v48h256v-48z"/>
+  <path fill="#fff" d="M0 0h34l222 222v34h-34L0 34Zm222 0h34v34L34 256H0v-34Z"/>
+  <path fill="#c8102e" d="M150.7 128 256 233.3V256L128 128ZM128 150.7 22.7 256H0l128-128ZM0 0l128 128h-22.7L0 22.7Zm233.3 0H256L128 128v-22.7Z"/>
+  <path fill="#fff" d="M88 0v256h80V0zM0 88v80h256V88z"/>
+  <path fill="#c8102e" d="M104 0v256h48V0zM0 104v48h256v-48z"/>
 </svg>
