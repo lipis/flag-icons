@@ -42,7 +42,11 @@ or use Sass:
   $flag-icons-path: "node_modules/flag-icons/flags",
 
   // Include only specific country flags
-  $flag-icons-included-countries: ("gr", "de", "gb")
+  $flag-icons-included-countries: (
+    "gr",
+    "de",
+    "gb",
+  )
 );
 ```
 
