@@ -68,6 +68,18 @@ background-repeat: no-repeat;
 
 This means the flag will appear in the middle of the element, so you will have to set the correct size manually: a 4:3 ratio, or 1:1 if you also add the `fis` class.
 
+### Angular and other esbuild builds
+
+Builds that copy every referenced file into one folder without a hash, such as Angular 18+ with `"outputHashing": "none"` or `"bundles"`, fail with `Two output files share the same path but have different contents: media/xx.svg`. That happens because `flags/4x3/xx.svg` and `flags/1x1/xx.svg` share a file name. Either turn on hashing for media files (`"outputHashing": "media"` or `"all"`), or use the SASS build without the square flags:
+
+```scss
+@forward "node_modules/flag-icons/sass/variables" with (
+  $flag-icons-use-square: false
+);
+@use "node_modules/flag-icons/sass/flag-icons-base";
+@use "node_modules/flag-icons/sass/flag-icons-list";
+```
+
 ## Country data
 
 The package also ships [`country.json`](country.json), a list of every flag with its code, name, capital, continent, whether the code is an official ISO 3166-1 code, and the paths to its `4x3` and `1x1` SVGs.
