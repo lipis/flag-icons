@@ -1,6 +1,6 @@
 # Unreleased
 
-- Fix the Union Jack in all flags that use it to match the new United Kingdom flag
+- Fix the Union Jack in all flags that use it to match the new United Kingdom flag (#1519)
 - Update the Belize flag to the 2019 standardized design (#1515)
 - Fix the United Kingdom flag geometry (#1514)
 - Update the British Indian Ocean Territory and Diego Garcia flags to the Tudor Crown (#1512)
