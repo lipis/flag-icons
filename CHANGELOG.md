@@ -1,5 +1,6 @@
 # Unreleased
 
+- Fix the Nepal flag (#1511)
 - Redesign the demo page with inline usage docs, dark mode and better search (#1509)
 - Add CLAUDE.md (#1507)
 - Update the README (#1506)
