@@ -1,6 +1,8 @@
 # Unreleased
 
 - Fix the colours of the Germany, Estonia, Hungary, Ireland and Romania flags (#1535)
+- Remove leftover editor attributes from 11 flags (#1537)
+- Update the Czechia, European Union, Ukraine and Tokelau names and capitals (#1536)
 - Fix the colours of the Moldova, Singapore, Pakistan, Liberia, Comoros, Marshall Islands, Guam and Northern Mariana Islands flags (#1538)
 - Document the release process in CLAUDE.md (#1528)
 - Fix the npm publish workflow (#1527)
