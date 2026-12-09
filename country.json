@@ -274,6 +274,15 @@
   },
   {
     "capital": "Kralendijk",
+    "code": "bq-bo",
+    "continent": "South America",
+    "flag_1x1": "flags/1x1/bq-bo.svg",
+    "flag_4x3": "flags/4x3/bq-bo.svg",
+    "iso": false,
+    "name": "Bonaire"
+  },
+  {
+    "capital": "Kralendijk",
     "code": "bq",
     "continent": "South America",
     "flag_1x1": "flags/1x1/bq.svg",
@@ -1948,6 +1957,15 @@
     "flag_4x3": "flags/4x3/sg.svg",
     "iso": true,
     "name": "Singapore"
+  },
+  {
+    "capital": "Oranjestad",
+    "code": "bq-se",
+    "continent": "South America",
+    "flag_1x1": "flags/1x1/bq-se.svg",
+    "flag_4x3": "flags/4x3/bq-se.svg",
+    "iso": false,
+    "name": "Sint Eustatius"
   },
   {
     "capital": "Philipsburg",
