@@ -1,6 +1,7 @@
 # Unreleased
 
 - Fix the square Saint Barthélemy, Réunion and Mauritius flags to match the 4x3 colours (#1530)
+- Fix the colours of the Moldova, Singapore, Pakistan, Liberia, Comoros, Marshall Islands, Guam and Northern Mariana Islands flags (#1538)
 - Document the release process in CLAUDE.md (#1528)
 - Fix the npm publish workflow (#1527)
 
