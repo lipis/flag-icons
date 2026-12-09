@@ -1,4 +1,4 @@
-# Unreleased
+# 7.7.1
 
 - Fix the continents of 21 entries in country.json (#1542)
 - Show a random ISO flag from each continent in the demo page header (#1539, #1540, #1541)
