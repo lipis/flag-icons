@@ -1,5 +1,6 @@
 # Unreleased
 
+- Document the release process in CLAUDE.md (#PR)
 - Fix the npm publish workflow (#1527)
 
 # 7.7.0
