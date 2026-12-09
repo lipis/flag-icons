@@ -1,6 +1,6 @@
 # Unreleased
 
-- Show 6 random ISO flags in the demo page header on each load (#1539, #1540)
+- Show a random ISO flag from each continent in the demo page header (#1539, #1540, #1541)
 - Fix the colours of 10 flags of the Americas (#1533)
 - Fix the colours of 19 African flags (#1532)
 - Fix the square Saint Barthélemy, Réunion and Mauritius flags to match the 4x3 colours (#1530)
