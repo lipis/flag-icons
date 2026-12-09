@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-bq-bo" viewBox="0 0 512 512">
+  <path fill="#fff" d="M0 0h512v512H0z"/>
+  <path fill="#003087" d="M512 0v512H0z"/>
+  <path fill="gold" d="M0 213.3V0h213.3z"/>
+  <g fill="#101820" transform="translate(142.2 220.4)scale(1.8963)">
+    <path d="M0-45 26 0 0 45-26 0zM45 0 0 26-45 0 0-26z"/>
+    <circle r="39"/>
+    <circle r="33.8" fill="#fff"/>
+    <path fill="#d50032" d="m0 22.5-19.5-33.7h39zm0-45 19.5 33.8h-39z"/>
+  </g>
+</svg>

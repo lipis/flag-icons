@@ -1781,6 +1781,20 @@
   background-image: url(../flags/1x1/asean.svg);
 }
 
+.fi-bq-bo {
+  background-image: url(../flags/4x3/bq-bo.svg);
+}
+.fi-bq-bo.fis {
+  background-image: url(../flags/1x1/bq-bo.svg);
+}
+
+.fi-bq-se {
+  background-image: url(../flags/4x3/bq-se.svg);
+}
+.fi-bq-se.fis {
+  background-image: url(../flags/1x1/bq-se.svg);
+}
+
 .fi-cefta {
   background-image: url(../flags/4x3/cefta.svg);
 }

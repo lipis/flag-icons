@@ -1,5 +1,6 @@
 # Unreleased
 
+- Add the Bonaire and Sint Eustatius flags (#1524)
 - Add the Azores and Madeira flags (#1523)
 - Add the Kurdistan Region flag (#1522)
 - Add a contributing guide (#1521)
