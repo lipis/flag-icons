@@ -1,5 +1,6 @@
 # Unreleased
 
+- Remove leftover editor attributes from 11 flags
 - Document the release process in CLAUDE.md (#1528)
 - Fix the npm publish workflow (#1527)
 
