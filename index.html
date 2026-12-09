@@ -1562,14 +1562,31 @@
         }
       });
 
-      const showHeroFlags = (countries, count = 6) => {
-        const pool = countries.filter((country) => country.iso);
-        for (let i = 0; i < Math.min(count, pool.length); i++) {
-          const j = i + Math.floor(Math.random() * (pool.length - i));
-          [pool[i], pool[j]] = [pool[j], pool[i]];
+      const HERO_CONTINENTS = [
+        "Africa",
+        "Asia",
+        "Europe",
+        "North America",
+        "Oceania",
+        "South America",
+      ];
+
+      const randomItem = (items) =>
+        items[Math.floor(Math.random() * items.length)];
+
+      // One random ISO flag per continent, in a random order.
+      const showHeroFlags = (countries) => {
+        const picks = HERO_CONTINENTS.map((continent) =>
+          randomItem(
+            countries.filter((c) => c.iso && c.continent === continent),
+          ),
+        ).filter(Boolean);
+        for (let i = picks.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [picks[i], picks[j]] = [picks[j], picks[i]];
         }
         $("#hero-flags").replaceChildren(
-          ...pool.slice(0, count).map((country) => {
+          ...picks.map((country) => {
             const span = document.createElement("span");
             span.className = `fi fi-${country.code}`;
             return span;
