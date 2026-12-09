@@ -5,13 +5,13 @@
     </clipPath>
   </defs>
   <g clip-path="url(#mz-a)" transform="scale(1.0321)">
-    <path fill="#009a00" fill-rule="evenodd" d="M0 0h744v155H0z"/>
+    <path fill="#007168" fill-rule="evenodd" d="M0 0h744v155H0z"/>
     <path fill="#fff" fill-rule="evenodd" d="M0 155h744v15.5H0z"/>
     <path fill="#000001" fill-rule="evenodd" d="M0 170.5h744v155H0z"/>
     <path fill="#fff" fill-rule="evenodd" d="M0 325.5h744V341H0z"/>
-    <path fill="#ffca00" fill-rule="evenodd" d="M0 341h744v155H0z"/>
-    <path fill="red" fill-rule="evenodd" d="M0 0v496l325.6-248z"/>
-    <path fill="#ffca00" fill-rule="evenodd" d="m192.3 322.6-49.6-36.3-49.5 36.3 19.2-58.4-50-36 61.6.3 18.7-58.5 18.8 58.5 61.5-.3-50 36z"/>
+    <path fill="#fce100" fill-rule="evenodd" d="M0 341h744v155H0z"/>
+    <path fill="#d21034" fill-rule="evenodd" d="M0 0v496l325.6-248z"/>
+    <path fill="#fce100" fill-rule="evenodd" d="m192.3 322.6-49.6-36.3-49.5 36.3 19.2-58.4-50-36 61.6.3 18.7-58.5 18.8 58.5 61.5-.3-50 36z"/>
     <path fill="#fff" fill-rule="evenodd" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1" d="M99.6 281.9h35.8c2.9 3.2 9.3 4.5 15.4 0 11.2-6.2 32.9 0 32.9 0l4.3-4.6-10.4-34.1-3.8-4s-8-4.8-23.2-3.2-20.5-.6-20.5-.6-13.4 1.6-17.1 3.6l-4.3 4.3-9 38.7z"/>
     <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1" d="M106.8 273s34.2-4.2 44 8.9c-5.5 3.8-10.4 4-15.7.2.9-1.4 12.3-13.3 41.4-9.3"/>
     <path fill="none" stroke="#000" stroke-width="1.1" d="m143.4 238.9-.3 37.6m30.7-37 6.4 29.8"/>

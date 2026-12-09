@@ -1,5 +1,6 @@
 # Unreleased
 
+- Fix the colours of 19 African flags
 - Document the release process in CLAUDE.md (#1528)
 - Fix the npm publish workflow (#1527)
 
