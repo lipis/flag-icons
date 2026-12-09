@@ -1,5 +1,6 @@
 # Unreleased
 
+- Fix the blue and red colours of the Australia, Bermuda, Cayman Islands, Cook Islands, Heard Island, New Zealand, Pitcairn, Ascension, Saint Helena, South Georgia and British Virgin Islands flags (#1529)
 - Fix the colours of the United Arab Emirates, Christmas Island, Jordan, Kuwait, Papua New Guinea and Solomon Islands flags (#1534)
 - Fix the colours of the Germany, Estonia, Hungary, Ireland and Romania flags (#1535)
 - Remove leftover editor attributes from 11 flags (#1537)
