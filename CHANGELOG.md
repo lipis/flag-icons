@@ -1,3 +1,7 @@
+# Unreleased
+
+- Link the author name in the demo page footer to lipis.dev
+
 # 7.8.0
 
 - Restore the darker blue and red of the French flag and the 9 territories that use it (#1544)
