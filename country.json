@@ -582,7 +582,7 @@
     "flag_1x1": "flags/1x1/cz.svg",
     "flag_4x3": "flags/4x3/cz.svg",
     "iso": true,
-    "name": "Czech Republic"
+    "name": "Czechia"
   },
   {
     "capital": "Yamoussoukro",
@@ -738,7 +738,7 @@
     "flag_1x1": "flags/1x1/eu.svg",
     "flag_4x3": "flags/4x3/eu.svg",
     "iso": false,
-    "name": "Europe"
+    "name": "European Union"
   },
   {
     "capital": "Stanley",
@@ -2198,7 +2198,7 @@
     "name": "Togo"
   },
   {
-    "capital": "Nukunonu, Atafu,Tokelau",
+    "capital": "Atafu, Fakaofo, Nukunonu",
     "code": "tk",
     "continent": "Oceania",
     "flag_1x1": "flags/1x1/tk.svg",
@@ -2288,7 +2288,7 @@
     "name": "Uganda"
   },
   {
-    "capital": "Kiev",
+    "capital": "Kyiv",
     "code": "ua",
     "continent": "Europe",
     "flag_1x1": "flags/1x1/ua.svg",
