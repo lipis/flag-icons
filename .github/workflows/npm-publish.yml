@@ -30,5 +30,4 @@ jobs:
         with:
           node-version: "lts/*"
           registry-url: https://registry.npmjs.org/
-      - run: yarn
       - run: npm publish
