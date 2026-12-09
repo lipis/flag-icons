@@ -158,6 +158,15 @@
     "name": "Azerbaijan"
   },
   {
+    "capital": "Ponta Delgada",
+    "code": "pt-20",
+    "continent": "Europe",
+    "flag_1x1": "flags/1x1/pt-20.svg",
+    "flag_4x3": "flags/4x3/pt-20.svg",
+    "iso": false,
+    "name": "Azores"
+  },
+  {
     "capital": "Nassau",
     "code": "bs",
     "continent": "North America",
@@ -1284,6 +1293,15 @@
     "flag_4x3": "flags/4x3/mg.svg",
     "iso": true,
     "name": "Madagascar"
+  },
+  {
+    "capital": "Funchal",
+    "code": "pt-30",
+    "continent": "Europe",
+    "flag_1x1": "flags/1x1/pt-30.svg",
+    "flag_4x3": "flags/4x3/pt-30.svg",
+    "iso": false,
+    "name": "Madeira"
   },
   {
     "capital": "Lilongwe",
