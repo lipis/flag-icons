@@ -1,5 +1,6 @@
 # Unreleased
 
+- Fix the colours of the United Arab Emirates, Christmas Island, Jordan, Kuwait, Papua New Guinea and Solomon Islands flags (#1534)
 - Fix the colours of the Germany, Estonia, Hungary, Ireland and Romania flags (#1535)
 - Remove leftover editor attributes from 11 flags (#1537)
 - Update the Czechia, European Union, Ukraine and Tokelau names and capitals (#1536)
