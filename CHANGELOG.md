@@ -1,5 +1,6 @@
 # Unreleased
 
+- Fix the colours of the Germany, Estonia, Hungary, Ireland and Romania flags
 - Document the release process in CLAUDE.md (#1528)
 - Fix the npm publish workflow (#1527)
 
