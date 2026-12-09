@@ -1,5 +1,6 @@
 # Unreleased
 
+- Fix the colours of 10 flags of the Americas (#1533)
 - Fix the colours of 19 African flags (#1532)
 - Fix the square Saint Barthélemy, Réunion and Mauritius flags to match the 4x3 colours (#1530)
 - Fix the blue and red colours of the Australia, Bermuda, Cayman Islands, Cook Islands, Heard Island, New Zealand, Pitcairn, Ascension, Saint Helena, South Georgia and British Virgin Islands flags (#1529)
