@@ -1,5 +1,6 @@
 # Unreleased
 
+- Update the Czechia, Åland Islands, European Union, Ukraine and Tokelau names and capitals
 - Document the release process in CLAUDE.md (#1528)
 - Fix the npm publish workflow (#1527)
 
