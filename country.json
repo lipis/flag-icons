@@ -80,6 +80,7 @@
   },
   {
     "code": "aq",
+    "continent": "Antarctica",
     "flag_1x1": "flags/1x1/aq.svg",
     "flag_4x3": "flags/4x3/aq.svg",
     "iso": true,
@@ -115,7 +116,7 @@
   {
     "capital": "Oranjestad",
     "code": "aw",
-    "continent": "South America",
+    "continent": "North America",
     "flag_1x1": "flags/1x1/aw.svg",
     "flag_4x3": "flags/4x3/aw.svg",
     "iso": true,
@@ -211,6 +212,7 @@
   },
   {
     "code": "es-pv",
+    "continent": "Europe",
     "flag_1x1": "flags/1x1/es-pv.svg",
     "flag_4x3": "flags/4x3/es-pv.svg",
     "iso": false,
@@ -282,7 +284,7 @@
   {
     "capital": "Kralendijk",
     "code": "bq-bo",
-    "continent": "South America",
+    "continent": "North America",
     "flag_1x1": "flags/1x1/bq-bo.svg",
     "flag_4x3": "flags/4x3/bq-bo.svg",
     "iso": false,
@@ -291,7 +293,7 @@
   {
     "capital": "Kralendijk",
     "code": "bq",
-    "continent": "South America",
+    "continent": "North America",
     "flag_1x1": "flags/1x1/bq.svg",
     "flag_4x3": "flags/4x3/bq.svg",
     "iso": true,
@@ -317,6 +319,7 @@
   },
   {
     "code": "bv",
+    "continent": "South America",
     "flag_1x1": "flags/1x1/bv.svg",
     "flag_4x3": "flags/4x3/bv.svg",
     "iso": true,
@@ -334,7 +337,7 @@
   {
     "capital": "Diego Garcia",
     "code": "io",
-    "continent": "Asia",
+    "continent": "Africa",
     "flag_1x1": "flags/1x1/io.svg",
     "flag_4x3": "flags/4x3/io.svg",
     "iso": true,
@@ -414,6 +417,7 @@
   },
   {
     "code": "ic",
+    "continent": "Africa",
     "flag_1x1": "flags/1x1/ic.svg",
     "flag_4x3": "flags/4x3/ic.svg",
     "iso": false,
@@ -421,6 +425,7 @@
   },
   {
     "code": "es-ct",
+    "continent": "Europe",
     "flag_1x1": "flags/1x1/es-ct.svg",
     "flag_4x3": "flags/4x3/es-ct.svg",
     "iso": false,
@@ -481,7 +486,7 @@
   {
     "capital": "Flying Fish Cove",
     "code": "cx",
-    "continent": "Asia",
+    "continent": "Oceania",
     "flag_1x1": "flags/1x1/cx.svg",
     "flag_4x3": "flags/4x3/cx.svg",
     "iso": true,
@@ -489,6 +494,7 @@
   },
   {
     "code": "cp",
+    "continent": "North America",
     "flag_1x1": "flags/1x1/cp.svg",
     "flag_4x3": "flags/4x3/cp.svg",
     "iso": false,
@@ -497,7 +503,7 @@
   {
     "capital": "West Island",
     "code": "cc",
-    "continent": "Asia",
+    "continent": "Oceania",
     "flag_1x1": "flags/1x1/cc.svg",
     "flag_4x3": "flags/4x3/cc.svg",
     "iso": true,
@@ -560,7 +566,7 @@
   {
     "capital": "Willemstad",
     "code": "cw",
-    "continent": "South America",
+    "continent": "North America",
     "flag_1x1": "flags/1x1/cw.svg",
     "flag_4x3": "flags/4x3/cw.svg",
     "iso": true,
@@ -569,7 +575,7 @@
   {
     "capital": "Nicosia",
     "code": "cy",
-    "continent": "Europe",
+    "continent": "Asia",
     "flag_1x1": "flags/1x1/cy.svg",
     "flag_4x3": "flags/4x3/cy.svg",
     "iso": true,
@@ -613,6 +619,7 @@
   },
   {
     "code": "dg",
+    "continent": "Africa",
     "flag_1x1": "flags/1x1/dg.svg",
     "flag_4x3": "flags/4x3/dg.svg",
     "iso": false,
@@ -832,6 +839,7 @@
   },
   {
     "code": "es-ga",
+    "continent": "Europe",
     "flag_1x1": "flags/1x1/es-ga.svg",
     "flag_4x3": "flags/4x3/es-ga.svg",
     "iso": false,
@@ -983,6 +991,7 @@
   },
   {
     "code": "hm",
+    "continent": "Oceania",
     "flag_1x1": "flags/1x1/hm.svg",
     "flag_4x3": "flags/4x3/hm.svg",
     "iso": true,
@@ -1975,7 +1984,7 @@
   {
     "capital": "Oranjestad",
     "code": "bq-se",
-    "continent": "South America",
+    "continent": "North America",
     "flag_1x1": "flags/1x1/bq-se.svg",
     "flag_4x3": "flags/4x3/bq-se.svg",
     "iso": false,
@@ -2038,7 +2047,7 @@
   {
     "capital": "King Edward Point",
     "code": "gs",
-    "continent": "Antarctica",
+    "continent": "South America",
     "flag_1x1": "flags/1x1/gs.svg",
     "flag_4x3": "flags/4x3/gs.svg",
     "iso": true,
@@ -2218,7 +2227,7 @@
   {
     "capital": "Port of Spain",
     "code": "tt",
-    "continent": "South America",
+    "continent": "North America",
     "flag_1x1": "flags/1x1/tt.svg",
     "flag_4x3": "flags/4x3/tt.svg",
     "iso": true,
@@ -2324,7 +2333,7 @@
   {
     "capital": "Washington, D.C.",
     "code": "um",
-    "continent": "North America",
+    "continent": "Oceania",
     "flag_1x1": "flags/1x1/um.svg",
     "flag_4x3": "flags/4x3/um.svg",
     "iso": true,
