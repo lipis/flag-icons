@@ -252,6 +252,7 @@
         gap: 0.5rem;
         margin-bottom: 1.25rem;
         font-size: 1.6rem;
+        min-height: 1lh;
       }
 
       .hero-flags .fi {
@@ -1054,14 +1055,7 @@
         </div>
 
         <div class="hero-body">
-          <div class="hero-flags" aria-hidden="true">
-            <span class="fi fi-br"></span>
-            <span class="fi fi-jp"></span>
-            <span class="fi fi-za"></span>
-            <span class="fi fi-ca"></span>
-            <span class="fi fi-in"></span>
-            <span class="fi fi-se"></span>
-          </div>
+          <div class="hero-flags" id="hero-flags" aria-hidden="true"></div>
           <h1>Every country flag, in SVG</h1>
           <p class="lead">
             A curated collection of all country flags in SVG, plus the CSS to
@@ -1567,11 +1561,27 @@
         }
       });
 
+      const showHeroFlags = (countries, count = 6) => {
+        const pool = countries.filter((country) => country.iso);
+        for (let i = 0; i < Math.min(count, pool.length); i++) {
+          const j = i + Math.floor(Math.random() * (pool.length - i));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        $("#hero-flags").replaceChildren(
+          ...pool.slice(0, count).map((country) => {
+            const span = document.createElement("span");
+            span.className = `fi fi-${country.code}`;
+            return span;
+          }),
+        );
+      };
+
       const init = async () => {
         setFormat(format, false);
         try {
           const response = await fetch("country.json");
           const countries = await response.json();
+          showHeroFlags(countries);
           countries.sort((a, b) => a.name.localeCompare(b.name));
 
           const isoFragment = document.createDocumentFragment();
