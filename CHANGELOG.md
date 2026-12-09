@@ -1,6 +1,6 @@
 # Unreleased
 
-- Link the author name in the demo page footer to lipis.dev
+- Link the author name in the demo page footer to lipis.dev (#1546)
 
 # 7.8.0
 
