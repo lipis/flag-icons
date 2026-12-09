@@ -1,5 +1,6 @@
 # Unreleased
 
+- Add the Kurdistan Region flag (#1522)
 - Add a contributing guide (#1521)
 - Update the Norway, Svalbard, Bouvet Island, South Sudan, Vatican City, Honduras and North Korea flags (#1520)
 - Document the Angular esbuild duplicate file workaround (#1518)
