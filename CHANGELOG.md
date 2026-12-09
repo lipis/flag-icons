@@ -1,5 +1,6 @@
 # Unreleased
 
+- Add the NATO and African Union flags (#1525)
 - Add the Bonaire and Sint Eustatius flags (#1524)
 - Add the Azores and Madeira flags (#1523)
 - Add the Kurdistan Region flag (#1522)

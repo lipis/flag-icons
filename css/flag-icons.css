@@ -1767,6 +1767,13 @@
   background-image: url(../flags/1x1/zw.svg);
 }
 
+.fi-afu {
+  background-image: url(../flags/4x3/afu.svg);
+}
+.fi-afu.fis {
+  background-image: url(../flags/1x1/afu.svg);
+}
+
 .fi-arab {
   background-image: url(../flags/4x3/arab.svg);
 }
@@ -1891,6 +1898,13 @@
 }
 .fi-iq-kr.fis {
   background-image: url(../flags/1x1/iq-kr.svg);
+}
+
+.fi-nato {
+  background-image: url(../flags/4x3/nato.svg);
+}
+.fi-nato.fis {
+  background-image: url(../flags/1x1/nato.svg);
 }
 
 .fi-pc {

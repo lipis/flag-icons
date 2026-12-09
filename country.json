@@ -9,6 +9,13 @@
     "name": "Afghanistan"
   },
   {
+    "code": "afu",
+    "flag_1x1": "flags/1x1/afu.svg",
+    "flag_4x3": "flags/4x3/afu.svg",
+    "iso": false,
+    "name": "African Union"
+  },
+  {
     "capital": "Mariehamn",
     "code": "ax",
     "continent": "Europe",
@@ -1581,6 +1588,13 @@
     "flag_4x3": "flags/4x3/nf.svg",
     "iso": true,
     "name": "Norfolk Island"
+  },
+  {
+    "code": "nato",
+    "flag_1x1": "flags/1x1/nato.svg",
+    "flag_4x3": "flags/4x3/nato.svg",
+    "iso": false,
+    "name": "North Atlantic Treaty Organization"
   },
   {
     "capital": "Pyongyang",
