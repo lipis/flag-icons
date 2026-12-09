@@ -1,3 +1,7 @@
+# Unreleased
+
+- Restore the darker blue and red of the French flag and the 9 territories that use it
+
 # 7.7.1
 
 - Fix the continents of 21 entries in country.json (#1542)
