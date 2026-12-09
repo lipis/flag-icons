@@ -1,4 +1,4 @@
-# Unreleased
+# 7.8.0
 
 - Restore the darker blue and red of the French flag and the 9 territories that use it (#1544)
 
