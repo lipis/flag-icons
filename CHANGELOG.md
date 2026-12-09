@@ -1,3 +1,7 @@
+# Unreleased
+
+- Fix the npm publish workflow (#1527)
+
 # 7.7.0
 
 - Add the NATO and African Union flags (#1525)
