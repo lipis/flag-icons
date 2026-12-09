@@ -115,6 +115,8 @@ yarn ids
 
 To have only specific countries in the CSS file, edit the `$flag-icons-included-countries` list in [`sass/_variables.scss`](sass/_variables.scss) and build it again.
 
+To add or fix a flag, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Credits
 
 - This project wouldn't exist without the awesome and now deleted collection of SVG flags by [koppi](https://github.com/koppi).
