@@ -1,6 +1,7 @@
 # Unreleased
 
 - Fix the blue and red colours of the Australia, Bermuda, Cayman Islands, Cook Islands, Heard Island, New Zealand, Pitcairn, Ascension, Saint Helena, South Georgia and British Virgin Islands flags (#1529)
+- Fix the colours of the Moldova, Singapore, Pakistan, Liberia, Comoros, Marshall Islands, Guam and Northern Mariana Islands flags (#1538)
 - Document the release process in CLAUDE.md (#1528)
 - Fix the npm publish workflow (#1527)
 
