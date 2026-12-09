@@ -1,4 +1,4 @@
-# Unreleased
+# 7.7.0
 
 - Add the NATO and African Union flags (#1525)
 - Add the Bonaire and Sint Eustatius flags (#1524)
