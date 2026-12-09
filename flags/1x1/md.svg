@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-md" viewBox="0 0 512 512">
   <g fill-rule="evenodd" stroke-width="1pt">
-    <path fill="#00319c" d="M0 0h170.7v512H0z"/>
-    <path fill="#ffde00" d="M170.7 0h170.6v512H170.7z"/>
-    <path fill="#de2110" d="M341.3 0H512v512H341.3z"/>
+    <path fill="#0046ae" d="M0 0h170.7v512H0z"/>
+    <path fill="#ffd200" d="M170.7 0h170.6v512H170.7z"/>
+    <path fill="#cc092f" d="M341.3 0H512v512H341.3z"/>
   </g>
   <path fill="#ff1900" fill-rule="evenodd" stroke="#000" stroke-width="1pt" d="M173.6 691v63.7c0 3.6 0 7.1-3.5 7.1-3.6 0-7.1 7-7.1 10.6 0 7.1 3.5 10.7 7 10.7h32c3.5 0 7-3.6 7-10.7-.2-3.7-3.5-10.6-7-10.6-3.6 0-3.6-3.5-3.6-7v-63.9" transform="matrix(.46695 -.29552 .30926 .4462 -5.1 64.5)"/>
   <path fill="#a77b3b" fill-rule="evenodd" stroke="#000" stroke-width="3.1" d="M177.2 696.3c0 24.4-9.6 44.3-21.3 44.3s-21.3-19.9-21.3-44.3S144.3 652 156 652s21.3 19.8 21.3 44.3z" transform="matrix(.42858 -.34452 .36055 .40954 -29.7 77.3)"/>
