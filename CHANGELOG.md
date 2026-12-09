@@ -1,6 +1,6 @@
 # Unreleased
 
-- Fix the square Saint Barthélemy, Réunion and Mauritius flags to match the 4x3 colours
+- Fix the square Saint Barthélemy, Réunion and Mauritius flags to match the 4x3 colours (#1530)
 - Document the release process in CLAUDE.md (#1528)
 - Fix the npm publish workflow (#1527)
 
