@@ -1,6 +1,6 @@
 # Unreleased
 
-- Fix the colours of the United Arab Emirates, Christmas Island, Jordan, Kuwait, Papua New Guinea and Solomon Islands flags
+- Fix the colours of the United Arab Emirates, Christmas Island, Jordan, Kuwait, Papua New Guinea and Solomon Islands flags (#1534)
 - Document the release process in CLAUDE.md (#1528)
 - Fix the npm publish workflow (#1527)
 
