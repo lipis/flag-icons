@@ -2,7 +2,260 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Redirection</title>
-    <meta http-equiv="refresh" content="0; URL=/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found · flag-icons</title>
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#2b8a3e" />
+    <link rel="icon" href="/favicon.ico" />
+    <link href="/css/flag-icons.min.css" rel="stylesheet" />
+
+    <style>
+      :root {
+        --brand: #2b8a3e;
+        --bg: #f8f9fa;
+        --muted: #5c636a;
+        --radius: 10px;
+        --radius-sm: 6px;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --brand: #51cf66;
+          --bg: #121416;
+          --muted: #a4abb3;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+        line-height: 1.55;
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      :focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+
+      .hero {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        color: #fff;
+        background: linear-gradient(135deg, #2b8a3e 0%, #1e6b30 45%, #d9480f);
+        padding: 1rem 0 4rem;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.12) 1px,
+          transparent 1px
+        );
+        background-size: 18px 18px;
+        mask-image: linear-gradient(to bottom, #000, transparent 85%);
+        pointer-events: none;
+      }
+
+      .hero > .container {
+        position: relative;
+        z-index: 1;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-decoration: none;
+      }
+
+      .brand .fi {
+        font-size: 1.15rem;
+        border-radius: 2px;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+      }
+
+      .body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding-top: 3rem;
+      }
+
+      .lost-flag {
+        font-size: 4.5rem;
+        border-radius: 6px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        margin-bottom: 1.5rem;
+      }
+
+      .code {
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.1rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin: 0.25rem 0 0.75rem;
+      }
+
+      .lead {
+        font-size: clamp(1rem, 2.2vw, 1.2rem);
+        margin: 0 auto 2rem;
+        max-width: 520px;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        padding: 0.65rem 1.15rem;
+        border-radius: var(--radius);
+        border: 1px solid transparent;
+        transition:
+          background-color 0.15s,
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+
+      .btn-light {
+        background: #fff;
+        color: #1e6b30;
+      }
+
+      .btn-light:hover {
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        transform: translateY(-1px);
+      }
+
+      .btn-ghost {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.45);
+      }
+
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .footer {
+        padding: 1.5rem 0 2rem;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .footer p {
+        margin: 0;
+      }
+
+      .footer a {
+        color: var(--muted);
+      }
+
+      .footer a:hover {
+        color: var(--brand);
+      }
+    </style>
   </head>
+  <body>
+    <main class="hero">
+      <div class="container topbar">
+        <a class="brand" href="/">
+          <span class="fi fi-gr" aria-hidden="true"></span> flag-icons
+        </a>
+      </div>
+
+      <div class="container body">
+        <span class="fi fi-xx lost-flag" aria-hidden="true"></span>
+        <p class="code">404</p>
+        <h1>This flag isn’t on the map</h1>
+        <p class="lead">
+          The page you’re looking for doesn’t exist or has moved. Every flag is
+          still waiting for you on the home page.
+        </p>
+        <div class="actions">
+          <a class="btn btn-light" href="/">Back to all flags</a>
+          <a
+            class="btn btn-ghost"
+            href="https://github.com/lipis/flag-icons/issues"
+            >Report a broken link</a
+          >
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          Released under the
+          <a href="https://github.com/lipis/flag-icons/blob/main/LICENSE"
+            >MIT License</a
+          >
+          by <a href="https://lipis.dev">Panayiotis Lipiridis</a> (<a
+            href="https://github.com/lipis"
+            >@lipis</a
+          >).
+        </p>
+      </div>
+    </footer>
+  </body>
 </html>
