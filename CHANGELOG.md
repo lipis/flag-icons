@@ -2,6 +2,7 @@
 
 - Link the author name in the demo page footer to lipis.dev and GitHub (#1546)
 - Fix horizontal scrolling on the demo page on mobile (#1547)
+- Add a 1200x630 Open Graph image of the demo page and complete the Open Graph and Twitter tags (#1548)
 
 # 7.8.0
 
