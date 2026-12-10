@@ -1,6 +1,7 @@
 # Unreleased
 
 - Link the author name in the demo page footer to lipis.dev and GitHub (#1546)
+- Fix horizontal scrolling on the demo page on mobile
 
 # 7.8.0
 
