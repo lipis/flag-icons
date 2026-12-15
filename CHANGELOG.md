@@ -5,6 +5,7 @@
 - Add a 1200x630 Open Graph image of the demo page and complete the Open Graph and Twitter tags (#1548)
 - Replace the redirect on missing pages with a real 404 page that links back to the flags (#1549)
 - Fix the Canada flag: use the official symmetric maple leaf and centre the square flag (#1550)
+- Document the Safari rendering glitch with detailed flags at multiples of 12px (#1551)
 
 # 7.8.0
 

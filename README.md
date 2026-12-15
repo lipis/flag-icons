@@ -80,6 +80,10 @@ Builds that copy every referenced file into one folder without a hash, such as A
 @use "node_modules/flag-icons/sass/flag-icons-list";
 ```
 
+### Detailed flags in Safari
+
+Safari can draw some detailed flags (for example `es`, `pt` and `mt`) with glitches at certain sizes, mostly when the `font-size` is a multiple of 12px (12px, 24px, 36px). This is a bug in Safari's SVG renderer and can't be fixed in the SVG files. Other browsers draw them correctly. If you see it, use a slightly different size, such as 13px instead of 12px, or set an explicit `width` and `height` that aren't multiples of 12. See [#1326](https://github.com/lipis/flag-icons/issues/1326).
+
 ## Country data
 
 The package also ships [`country.json`](country.json), a list of every flag with its code, name, capital, continent, whether the code is an official ISO 3166-1 code, and the paths to its `4x3` and `1x1` SVGs.
