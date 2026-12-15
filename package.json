@@ -25,11 +25,10 @@
     "build:min": "sass --no-source-map --no-charset --style=compressed sass/flag-icons.scss css/flag-icons.min.css",
     "build": "yarn build:dev && yarn build:min",
     "fix": "yarn prettier --write",
-    "ids": "python3 flag-ids.py",
     "prettier": "prettier \"**/*.{html,json,md,scss,yaml,yml,js}\"",
     "start": "http-server -a localhost -p 8000",
-    "svgo:all": "find flags | grep '\\.svg$' | xargs -Iz -n 1 yarn svgo z && yarn ids",
-    "svgo:min": "find flags | grep '\\.svg$' | xargs -Iz -n 1 svgo z && yarn ids",
+    "svgo:all": "find flags | grep '\\.svg$' | xargs -Iz -n 1 yarn svgo z",
+    "svgo:min": "find flags | grep '\\.svg$' | xargs -Iz -n 1 svgo z",
     "svgo": "svgo --pretty --indent=2 --precision=1 --multipass",
     "test": "yarn prettier --list-different",
     "maven": "./maven.sh"

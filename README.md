@@ -114,7 +114,6 @@ Optimize a flag after adding or changing it
 
 ```bash
 yarn svgo flags/4x3/xx.svg
-yarn ids
 ```
 
 To have only specific countries in the CSS file, edit the `$flag-icons-included-countries` list in [`sass/_variables.scss`](sass/_variables.scss) and build it again.

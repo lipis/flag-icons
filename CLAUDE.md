@@ -5,7 +5,7 @@ SVG country flags (`flags/4x3/`, `flags/1x1/`) plus the SASS/CSS to use them. Se
 ## Commands
 
 - `yarn build`: compile `sass/` to `css/flag-icons.css` and `css/flag-icons.min.css`
-- `yarn svgo path/to/flag.svg`: optimize a flag SVG (then `yarn ids` updates the flag IDs)
+- `yarn svgo path/to/flag.svg`: optimize a flag SVG and set its `flag-icons-<code>` ID from the filename
 - `yarn test`: Prettier check (`yarn fix` to fix)
 - `yarn start`: serve the demo on `localhost:8000`
 

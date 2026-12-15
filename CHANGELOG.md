@@ -6,6 +6,7 @@
 - Replace the redirect on missing pages with a real 404 page that links back to the flags (#1549)
 - Fix the Canada flag: use the official symmetric maple leaf and centre the square flag (#1550)
 - Document the Safari rendering glitch with detailed flags at multiples of 12px (#1551)
+- Set the flag IDs in svgo and remove `yarn ids` and `flag-ids.py` (#1552)
 
 # 7.8.0
 

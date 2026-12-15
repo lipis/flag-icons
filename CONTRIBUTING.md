@@ -18,11 +18,10 @@ Not accepted: historical or alternative flags, language or combination flags (fo
 
 1. Every flag needs two files with the same name: `flags/4x3/xx.svg` (`viewBox="0 0 640 480"`) and `flags/1x1/xx.svg` (`viewBox="0 0 512 512"`). The flag's own proportions are kept, centred or cropped to fit the box. Don't stretch it.
 2. Start from a vector source with a compatible license (public domain or CC0, such as most flags on Wikimedia Commons) and say where it came from in the pull request.
-3. Optimize each file and update its ID:
+3. Optimize each file, which also sets its ID from the filename:
 
    ```bash
    yarn svgo flags/4x3/xx.svg flags/1x1/xx.svg
-   yarn ids
    ```
 
    Keep the first line of each file as it is in the repository (`<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-xx" viewBox="...">`).
