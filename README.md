@@ -1,10 +1,27 @@
 # flag-icons
 
-> A curated collection of all country flags in SVG — plus the CSS for easier integration. See the [demo](https://flagicons.lipis.dev).
+[![npm version](https://img.shields.io/npm/v/flag-icons)](https://www.npmjs.com/package/flag-icons)
+[![npm downloads](https://img.shields.io/npm/dm/flag-icons)](https://www.npmjs.com/package/flag-icons)
+[![MIT license](https://img.shields.io/npm/l/flag-icons)](LICENSE)
+
+A curated collection of all country flags in SVG, plus the CSS to use them with a single class. Every flag comes in 4:3 and 1:1.
+
+**[Browse and search all the flags](https://flagicons.lipis.dev)**
+
+<p>
+  <img src="flags/4x3/gr.svg" alt="Greece" width="64" />
+  <img src="flags/4x3/jp.svg" alt="Japan" width="64" />
+  <img src="flags/4x3/br.svg" alt="Brazil" width="64" />
+  <img src="flags/4x3/ke.svg" alt="Kenya" width="64" />
+  <img src="flags/4x3/ca.svg" alt="Canada" width="64" />
+  <img src="flags/4x3/nz.svg" alt="New Zealand" width="64" />
+  <img src="flags/4x3/in.svg" alt="India" width="64" />
+  <img src="flags/4x3/za.svg" alt="South Africa" width="64" />
+</p>
 
 ## Install
 
-You can either [download](https://github.com/lipis/flag-icons/archive/main.zip) the whole project as is or install it via npm, Yarn or Composer:
+Install it with the package manager you use, or [download](https://github.com/lipis/flag-icons/archive/main.zip) the whole project:
 
 ```bash
 npm install flag-icons
@@ -14,15 +31,15 @@ yarn add flag-icons
 composer require lipis/flag-icons
 ```
 
-## Usage
+Then add the CSS to your page in one of these ways.
 
-First, you need to import the CSS:
+### With a bundler
 
 ```js
-import "/node_modules/flag-icons/css/flag-icons.min.css";
+import "flag-icons/css/flag-icons.min.css";
 ```
 
-or use CDN:
+### From a CDN
 
 ```html
 <link
@@ -31,7 +48,7 @@ or use CDN:
 />
 ```
 
-or use Sass:
+### With Sass
 
 ```scss
 @use "node_modules/flag-icons/sass/flag-icons";
@@ -50,23 +67,78 @@ or use Sass:
 );
 ```
 
-You can find all available variables in [`sass/_variables.scss`](sass/_variables.scss).
+All the variables are in [`sass/_variables.scss`](sass/_variables.scss). Including only the flags you need keeps the CSS small.
 
-For using the flags inline with text add the classes `.fi` and `.fi-xx` (where `xx` is the [ISO 3166-1-alpha-2 code](https://www.iso.org/obp/ui/#search/code/) of a country) to an empty `<span>`. If you want to have a squared version flag then add the class `fis` as well. For example:
+## Usage
+
+Add the classes `fi` and `fi-xx` to an empty `<span>`, where `xx` is the lowercase [ISO 3166-1 alpha-2 code](https://www.iso.org/obp/ui/#search/code/) of the country:
 
 ```html
-<span class="fi fi-gr"></span> <span class="fi fi-gr fis"></span>
+<span class="fi fi-gr"></span>
+<!-- square -->
+<span class="fi fi-gr fis"></span>
 ```
 
-You could also apply this to any element, but in that case you'll have to use `fib` instead of `fi` and you're set. This will add the correct background with the following CSS properties:
+| Class   | What it does                                                       |
+| ------- | ------------------------------------------------------------------ |
+| `fi`    | Shows the flag inline with text, as tall as the font size          |
+| `fi-xx` | Picks the flag, for example `fi-gr`                                |
+| `fis`   | Uses the square 1:1 flag instead of the 4:3 one                    |
+| `fib`   | Use it instead of `fi` to show the flag as an element's background |
 
-```css
-background-size: contain;
-background-position: 50%;
-background-repeat: no-repeat;
+There are also flags for some regions and organizations, such as `gb-sct`, `es-ct`, `eu` and `un`. The [demo](https://flagicons.lipis.dev) lists every code.
+
+### Size
+
+An inline flag follows the font size, so change the `font-size` to resize it:
+
+```html
+<span class="fi fi-gr" style="font-size: 2rem"></span>
 ```
 
-This means the flag will appear in the middle of the element, so you will have to set the correct size manually: a 4:3 ratio, or 1:1 if you also add the `fis` class.
+### As a background
+
+Use `fib` instead of `fi` on any element, and set its size yourself. The flag is centered and scaled to fit, so use a 4:3 ratio, or 1:1 with `fis`, to avoid gaps around it:
+
+```html
+<div class="fib fi-gr" style="width: 64px; height: 48px"></div>
+```
+
+### Accessibility
+
+Screen readers skip the flags, because they are background images. That is fine when the country name is next to the flag. When the flag stands alone, give it a name:
+
+```html
+<span class="fi fi-gr" role="img" aria-label="Greece"></span>
+```
+
+### As plain images
+
+Every flag is also a standalone SVG, in [`flags/4x3`](flags/4x3) and [`flags/1x1`](flags/1x1), so you can use the files without the CSS:
+
+```html
+<img src="flags/4x3/gr.svg" alt="Greece" width="64" height="48" />
+```
+
+## Country data
+
+The package also ships [`country.json`](country.json), a list of every flag:
+
+```json
+{
+  "capital": "Athens",
+  "code": "gr",
+  "continent": "Europe",
+  "flag_1x1": "flags/1x1/gr.svg",
+  "flag_4x3": "flags/4x3/gr.svg",
+  "iso": true,
+  "name": "Greece"
+}
+```
+
+`iso` is `true` when the code is an official ISO 3166-1 code.
+
+## Troubleshooting
 
 ### Angular and other esbuild builds
 
@@ -84,13 +156,9 @@ Builds that copy every referenced file into one folder without a hash, such as A
 
 Safari can draw some detailed flags (for example `es`, `pt` and `mt`) with glitches at certain sizes, mostly when the `font-size` is a multiple of 12px (12px, 24px, 36px). This is a bug in Safari's SVG renderer and can't be fixed in the SVG files. Other browsers draw them correctly. If you see it, use a slightly different size, such as 13px instead of 12px, or set an explicit `width` and `height` that aren't multiples of 12. See [#1326](https://github.com/lipis/flag-icons/issues/1326).
 
-## Country data
-
-The package also ships [`country.json`](country.json), a list of every flag with its code, name, capital, continent, whether the code is an official ISO 3166-1 code, and the paths to its `4x3` and `1x1` SVGs.
-
 ## Development
 
-Run `yarn` to install the dependencies after cloning the project, and then you'll be able to:
+Clone the project and run `yarn` to install the dependencies. Then you can:
 
 Build the `*.scss` files into `css/`
 
@@ -118,9 +186,15 @@ yarn svgo flags/4x3/xx.svg
 
 To have only specific countries in the CSS file, edit the `$flag-icons-included-countries` list in [`sass/_variables.scss`](sass/_variables.scss) and build it again.
 
-To add or fix a flag, see [CONTRIBUTING.md](CONTRIBUTING.md).
+## Contributing
+
+Found a wrong flag, or want to add one? See [CONTRIBUTING.md](CONTRIBUTING.md) for what is accepted and how to do it.
 
 ## Credits
 
 - This project wouldn't exist without the awesome and now deleted collection of SVG flags by [koppi](https://github.com/koppi).
 - Thank you [Andrejs Abrickis](https://twitter.com/andrejsabrickis) for providing the `flag-icons` name on [npm](https://www.npmjs.com/package/flag-icons).
+
+## License
+
+[MIT](LICENSE)
