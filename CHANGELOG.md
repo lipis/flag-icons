@@ -1,6 +1,6 @@
 # Unreleased
 
-- Add a light, system and dark theme switch to the demo page
+- Add a light, system and dark theme switch to the demo page (#1558)
 
 # 7.9.0
 
