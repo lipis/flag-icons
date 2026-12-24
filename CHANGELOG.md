@@ -1,3 +1,7 @@
+# Unreleased
+
+- Add a light, system and dark theme switch to the demo page
+
 # 7.9.0
 
 - Link the author name in the demo page footer to lipis.dev and GitHub (#1546)

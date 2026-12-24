@@ -11,6 +11,12 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#2b8a3e" />
 
+    <!-- Apply the saved theme before the first paint -->
+    <script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem("flag-icons:theme") || "system";
+    </script>
+
     <!-- Google tag (gtag.js) -->
     <script
       async
@@ -73,25 +79,28 @@
 
     <style>
       :root {
-        --brand: #2b8a3e;
-        --brand-strong: #237032;
+        color-scheme: light dark;
+        --brand: light-dark(#2b8a3e, #51cf66);
+        --brand-strong: light-dark(#237032, #69db7c);
         --accent: #e8590c;
-        --bg: #f8f9fa;
-        --surface: #ffffff;
-        --surface-2: #f1f3f5;
-        --text: #212529;
-        --muted: #5c636a;
-        --border: #dee2e6;
-        --ring: rgba(43, 138, 62, 0.35);
+        --bg: light-dark(#f8f9fa, #121416);
+        --surface: light-dark(#ffffff, #1b1e22);
+        --surface-2: light-dark(#f1f3f5, #24282d);
+        --text: light-dark(#212529, #e9ecef);
+        --muted: light-dark(#5c636a, #a4abb3);
+        --border: light-dark(#dee2e6, #343a40);
+        --ring: light-dark(rgba(43, 138, 62, 0.35), rgba(81, 207, 102, 0.35));
         --radius: 10px;
         --radius-sm: 6px;
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
-        --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        --shadow-sm: 0 1px 2px
+          light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4));
+        --shadow: 0 6px 20px
+          light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.45));
         --mono:
           ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
           "Liberation Mono", monospace;
 
-        --code-bg: #1a1d21;
+        --code-bg: light-dark(#1a1d21, #0d0f11);
         --code-text: #e9ecef;
         --code-tag: #74c0fc;
         --code-attr: #66d9e8;
@@ -100,21 +109,12 @@
         --code-comment: #8ce99a;
       }
 
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --brand: #51cf66;
-          --brand-strong: #69db7c;
-          --bg: #121416;
-          --surface: #1b1e22;
-          --surface-2: #24282d;
-          --text: #e9ecef;
-          --muted: #a4abb3;
-          --border: #343a40;
-          --ring: rgba(81, 207, 102, 0.35);
-          --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-          --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-          --code-bg: #0d0f11;
-        }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
       }
 
       *,
@@ -267,6 +267,44 @@
       .topnav a:hover {
         color: #fff;
         background: rgba(255, 255, 255, 0.12);
+      }
+
+      .topbar-end {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .theme-switch {
+        display: inline-flex;
+        padding: 0.2rem;
+        background: rgba(0, 0, 0, 0.18);
+        border-radius: 999px;
+      }
+
+      .theme-switch button {
+        display: inline-flex;
+        font: inherit;
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.85);
+        background: none;
+        border: 0;
+        border-radius: 999px;
+        padding: 0.4rem 0.5rem;
+        cursor: pointer;
+      }
+
+      .theme-switch button:hover {
+        color: #fff;
+      }
+
+      .theme-switch button:focus-visible {
+        outline-color: #fff;
+      }
+
+      .theme-switch button[aria-pressed="true"] {
+        color: #1e6b30;
+        background: rgba(255, 255, 255, 0.95);
       }
 
       .hero-body {
@@ -768,15 +806,9 @@
         width: 1.6rem;
         height: 1.6rem;
         font-size: 0.85rem;
-        color: #fff;
+        color: light-dark(#fff, #0d0f11);
         background: var(--brand-strong);
         border-radius: 50%;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        .step-num {
-          color: #0d0f11;
-        }
       }
 
       .step p {
@@ -1010,6 +1042,17 @@
       }
 
       @media (max-width: 380px) {
+        .topbar,
+        .topbar-end,
+        .topnav {
+          gap: 0.25rem;
+        }
+
+        .topnav a,
+        .theme-switch button {
+          padding-inline: 0.4rem;
+        }
+
         .flags-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -1055,6 +1098,25 @@
           d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .14.11.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14H2.75ZM7.25 7.69V1.75a.75.75 0 0 1 1.5 0v5.94l1.97-1.97a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 6.78a.75.75 0 0 1 1.06-1.06l1.97 1.97Z"
         />
       </symbol>
+      <symbol id="i-system" viewBox="0 0 16 16">
+        <path
+          d="M14.25 1c.97 0 1.75.78 1.75 1.75v7.5A1.75 1.75 0 0 1 14.25 12h-3.73c.1 1.04.52 1.87 1.3 2.76A.75.75 0 0 1 11.25 16h-6.5a.75.75 0 0 1-.57-1.24c.78-.89 1.2-1.72 1.3-2.76H1.75A1.75 1.75 0 0 1 0 10.25v-7.5C0 1.78.78 1 1.75 1h12.5ZM1.75 2.5a.25.25 0 0 0-.25.25v7.5c0 .14.11.25.25.25h12.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25H1.75ZM9.02 12H6.98a5.72 5.72 0 0 1-.76 2.5h3.56a5.72 5.72 0 0 1-.76-2.5Z"
+        />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 16 16">
+        <path
+          d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06M11.25 8a3.25 3.25 0 1 1-6.5 0 3.25 3.25 0 0 1 6.5 0Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 16 16">
+        <path
+          d="M9.6 1.59a.75.75 0 0 1 .78-.17 7 7 0 1 1-8.96 8.96.75.75 0 0 1 .96-.96 5.5 5.5 0 0 0 7.04-7.04.75.75 0 0 1 .18-.79Zm1.61 1.95a7 7 0 0 1-7.67 7.67 5.5 5.5 0 1 0 7.67-7.67Z"
+        />
+      </symbol>
       <symbol id="i-book" viewBox="0 0 16 16">
         <path
           d="M0 1.75A.75.75 0 0 1 .75 1h4.25c1.2 0 2.27.59 2.92 1.5A3.6 3.6 0 0 1 10.84 1h4.41a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.71c-.97 0-1.84.6-2.18 1.5a.75.75 0 0 1-1.42 0A2.33 2.33 0 0 0 4.76 13H.75a.75.75 0 0 1-.75-.75V1.75Zm8.75 10.04A3.83 3.83 0 0 1 11.04 11.5h4.21v-9h-4.41a2.09 2.09 0 0 0-2.09 2.09v7.2Zm-1.5-.01v-7.2A2.07 2.07 0 0 0 5 2.5H1.5v9h3.26c.9 0 1.77.1 2.49.28Z"
@@ -1070,18 +1132,55 @@
           <a class="brand" href="/">
             <span class="fi fi-gr" aria-hidden="true"></span> flag-icons
           </a>
-          <nav class="topnav" aria-label="Main">
-            <a href="#usage">
-              <svg class="icon" aria-hidden="true"><use href="#i-book" /></svg>
-              <span class="label">Usage</span>
-            </a>
-            <a href="https://github.com/lipis/flag-icons">
-              <svg class="icon" aria-hidden="true">
-                <use href="#i-github" />
-              </svg>
-              <span class="label">GitHub</span>
-            </a>
-          </nav>
+          <div class="topbar-end">
+            <nav class="topnav" aria-label="Main">
+              <a href="#usage">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-book" />
+                </svg>
+                <span class="label">Usage</span>
+              </a>
+              <a href="https://github.com/lipis/flag-icons">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-github" />
+                </svg>
+                <span class="label">GitHub</span>
+              </a>
+            </nav>
+            <div class="theme-switch" role="group" aria-label="Theme">
+              <button
+                type="button"
+                data-theme-choice="light"
+                aria-label="Light theme"
+                title="Light theme"
+                aria-pressed="false"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-sun" /></svg>
+              </button>
+              <button
+                type="button"
+                data-theme-choice="system"
+                aria-label="System theme"
+                title="System theme"
+                aria-pressed="false"
+              >
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-system" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-theme-choice="dark"
+                aria-label="Dark theme"
+                title="Dark theme"
+                aria-pressed="false"
+              >
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-moon" />
+                </svg>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="hero-body">
@@ -1540,6 +1639,24 @@
         }
         if (fromUser) track("switch", next);
       };
+
+      // Theme
+      const root = document.documentElement;
+      const themeButtons = document.querySelectorAll("[data-theme-choice]");
+      const setTheme = (theme) => {
+        root.dataset.theme = theme;
+        localStorage.setItem("flag-icons:theme", theme);
+        themeButtons.forEach((btn) =>
+          btn.setAttribute(
+            "aria-pressed",
+            String(btn.dataset.themeChoice === theme),
+          ),
+        );
+      };
+      themeButtons.forEach((btn) =>
+        btn.addEventListener("click", () => setTheme(btn.dataset.themeChoice)),
+      );
+      setTheme(root.dataset.theme);
 
       // Install tabs
       const installTabs = document.querySelectorAll(".install-tab");
