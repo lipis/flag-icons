@@ -1,6 +1,6 @@
 # Unreleased
 
-- Remove Dependabot
+- Remove Dependabot (#1557)
 
 # 7.9.0
 
