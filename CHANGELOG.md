@@ -1,3 +1,7 @@
+# Unreleased
+
+- Remove Dependabot
+
 # 7.9.0
 
 - Link the author name in the demo page footer to lipis.dev and GitHub (#1546)
