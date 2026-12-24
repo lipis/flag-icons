@@ -1,6 +1,7 @@
 # Unreleased
 
 - Add a light, system and dark theme switch to the demo page (#1558)
+- Remove Dependabot (#1557)
 - Update sass to 2.2.0 (#1556)
 - Update prettier to 3.10.3 (#1554)
 
