@@ -947,34 +947,77 @@
 
       /* Footer */
       .footer {
-        padding: 2rem 0 2.5rem;
+        padding: 3rem 0 2rem;
         font-size: 0.9rem;
         color: var(--muted);
-      }
-
-      .footer .container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 0.75rem 1.5rem;
       }
 
       .footer p {
         margin: 0;
       }
 
-      .footer nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.25rem;
-      }
-
       .footer a {
         color: var(--muted);
+        text-decoration: none;
       }
 
       .footer a:hover {
         color: var(--brand);
+        text-decoration: underline;
+      }
+
+      .footer-main {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 2rem;
+      }
+
+      .footer .brand {
+        color: var(--text);
+        margin-bottom: 0.6rem;
+      }
+
+      .footer .brand:hover {
+        text-decoration: none;
+      }
+
+      .footer .brand .fi {
+        box-shadow: 0 0 0 1px var(--border);
+      }
+
+      .footer-about p {
+        max-width: 300px;
+      }
+
+      .footer h2 {
+        margin: 0 0 0.6rem;
+        font-size: 0.9rem;
+        color: var(--text);
+      }
+
+      .footer ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .footer li a {
+        display: inline-block;
+        padding: 0.2rem 0;
+      }
+
+      .footer-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem 1.5rem;
+        margin-top: 2.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .footer-bottom p a {
+        text-decoration: underline;
       }
 
       /* Toast */
@@ -1019,6 +1062,14 @@
       }
 
       @media (max-width: 720px) {
+        .footer-main {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .footer-about {
+          grid-column: 1 / -1;
+        }
+
         .topnav .label {
           display: none;
         }
@@ -1466,24 +1517,89 @@
 
     <footer class="footer">
       <div class="container">
-        <p>
-          Released under the
-          <a href="https://github.com/lipis/flag-icons/blob/main/LICENSE"
-            >MIT License</a
-          >
-          by <a href="https://lipis.dev">Panayiotis Lipiridis</a> (<a
-            href="https://github.com/lipis"
-            >@lipis</a
-          >).
-        </p>
-        <nav aria-label="Footer">
-          <a href="https://github.com/lipis/flag-icons">GitHub</a>
-          <a href="https://www.npmjs.com/package/flag-icons">npm</a>
-          <a href="https://github.com/lipis/flag-icons/blob/main/CHANGELOG.md"
-            >Changelog</a
-          >
-          <a href="https://github.com/lipis/flag-icons/issues">Report a flag</a>
-        </nav>
+        <div class="footer-main">
+          <div class="footer-about">
+            <a class="brand" href="/"
+              ><span class="fi fi-gr" aria-hidden="true"></span> flag-icons</a
+            >
+            <p>
+              Every country flag in SVG, with the CSS to use them. Free and open
+              source.
+            </p>
+          </div>
+          <nav aria-labelledby="footer-explore">
+            <h2 id="footer-explore">Explore</h2>
+            <ul>
+              <li><a href="#flags">Browse the flags</a></li>
+              <li><a href="#usage">How to use</a></li>
+              <li>
+                <a
+                  href="https://github.com/lipis/flag-icons/blob/main/country.json"
+                  >Country data</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/lipis/flag-icons/archive/main.zip"
+                  >Download ZIP</a
+                >
+              </li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="footer-project">
+            <h2 id="footer-project">Project</h2>
+            <ul>
+              <li><a href="https://github.com/lipis/flag-icons">GitHub</a></li>
+              <li>
+                <a href="https://www.npmjs.com/package/flag-icons">npm</a>
+              </li>
+              <li>
+                <a href="https://github.com/lipis/flag-icons/releases"
+                  >Releases</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/lipis/flag-icons/blob/main/CHANGELOG.md"
+                  >Changelog</a
+                >
+              </li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="footer-contribute">
+            <h2 id="footer-contribute">Contribute</h2>
+            <ul>
+              <li>
+                <a href="https://github.com/lipis/flag-icons/issues"
+                  >Report a flag</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/lipis/flag-icons/blob/main/CONTRIBUTING.md"
+                  >Add or fix a flag</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/lipis/flag-icons/pulls"
+                  >Pull requests</a
+                >
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            Released under the
+            <a href="https://github.com/lipis/flag-icons/blob/main/LICENSE"
+              >MIT License</a
+            >
+            by <a href="https://lipis.dev">Panayiotis Lipiridis</a> (<a
+              href="https://github.com/lipis"
+              >@lipis</a
+            >).
+          </p>
+          <a href="#top">Back to top</a>
+        </div>
       </div>
     </footer>
 
