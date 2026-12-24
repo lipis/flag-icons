@@ -73,7 +73,9 @@
     />
 
     <link rel="canonical" href="https://flagicons.lipis.dev/" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 
     <link href="./css/flag-icons.min.css" rel="stylesheet" />
 
@@ -126,6 +128,12 @@
       html {
         scroll-behavior: smooth;
         scroll-padding-top: 5rem;
+      }
+
+      /* These start above or below the sticky toolbar, so skip the padding */
+      #flags,
+      #usage {
+        scroll-margin-top: -5rem;
       }
 
       body {
@@ -219,6 +227,10 @@
         pointer-events: none;
       }
 
+      .hero :focus-visible {
+        outline-color: #fff;
+      }
+
       .hero > .container {
         position: relative;
         z-index: 1;
@@ -296,10 +308,6 @@
 
       .theme-switch button:hover {
         color: #fff;
-      }
-
-      .theme-switch button:focus-visible {
-        outline-color: #fff;
       }
 
       .theme-switch button[aria-pressed="true"] {
@@ -600,7 +608,7 @@
       }
 
       .segmented button[aria-pressed="true"] {
-        background: var(--surface);
+        background: light-dark(#ffffff, #3b4148);
         color: var(--text);
         box-shadow: var(--shadow-sm);
       }
@@ -736,9 +744,8 @@
       .flag-name {
         font-size: 0.9rem;
         font-weight: 600;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
       }
 
       .flag-code {
@@ -863,7 +870,8 @@
       .code-block pre {
         margin: 0;
         padding: 0.85rem 1rem;
-        overflow-x: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
         font-size: 0.85rem;
         line-height: 1.6;
         color: var(--code-text);
@@ -909,9 +917,9 @@
 
       .preview .fib-demo {
         width: 64px;
-        height: 40px;
+        height: 48px;
         border-radius: 4px;
-        border: 1px solid var(--border);
+        box-shadow: 0 0 0 1px var(--border);
       }
 
       .tips {
@@ -1262,69 +1270,75 @@
       </div>
     </header>
 
-    <div class="toolbar">
-      <div class="container toolbar-inner">
-        <div class="search" role="search">
-          <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
-          <label class="visually-hidden" for="search-flag">Search flags</label>
-          <input
-            type="search"
-            id="search-flag"
-            placeholder="Search by country, code or capital"
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <kbd aria-hidden="true">/</kbd>
-        </div>
-        <label class="visually-hidden" for="filter-continent">Continent</label>
-        <select id="filter-continent" class="select">
-          <option value="all">All continents</option>
-          <option value="Africa">Africa</option>
-          <option value="Antarctica">Antarctica</option>
-          <option value="Asia">Asia</option>
-          <option value="Europe">Europe</option>
-          <option value="North America">North America</option>
-          <option value="Oceania">Oceania</option>
-          <option value="South America">South America</option>
-          <option value="non-iso">Other flags</option>
-        </select>
-        <div class="segmented" role="group" aria-label="Flag format">
-          <button type="button" data-format="4x3" aria-pressed="true">
-            4:3
-          </button>
-          <button type="button" data-format="1x1" aria-pressed="false">
-            1:1
-          </button>
+    <main id="flags">
+      <div class="toolbar">
+        <div class="container toolbar-inner">
+          <div class="search" role="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+            <label class="visually-hidden" for="search-flag"
+              >Search flags</label
+            >
+            <input
+              type="search"
+              id="search-flag"
+              placeholder="Search by country, code or capital"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+          <label class="visually-hidden" for="filter-continent"
+            >Continent</label
+          >
+          <select id="filter-continent" class="select">
+            <option value="all">All continents</option>
+            <option value="Africa">Africa</option>
+            <option value="Antarctica">Antarctica</option>
+            <option value="Asia">Asia</option>
+            <option value="Europe">Europe</option>
+            <option value="North America">North America</option>
+            <option value="Oceania">Oceania</option>
+            <option value="South America">South America</option>
+            <option value="non-iso">Other flags</option>
+          </select>
+          <div class="segmented" role="group" aria-label="Flag format">
+            <button type="button" data-format="4x3" aria-pressed="true">
+              4:3
+            </button>
+            <button type="button" data-format="1x1" aria-pressed="false">
+              1:1
+            </button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <main id="flags" class="gallery container">
-      <p class="hint" id="results-status" aria-live="polite">
-        Click any flag to copy its HTML.
-      </p>
+      <div class="gallery container">
+        <p class="hint" id="results-status" aria-live="polite">
+          Click any flag to copy its HTML.
+        </p>
 
-      <section id="iso-section" aria-labelledby="iso-title">
-        <h2 class="group-title" id="iso-title">
-          Countries <small>ISO 3166-1 alpha-2</small>
-          <span class="count" id="iso-count"></span>
-        </h2>
-        <ul id="iso-flags" class="flags-grid"></ul>
-      </section>
+        <section id="iso-section" aria-labelledby="iso-title">
+          <h2 class="group-title" id="iso-title">
+            Countries <small>ISO 3166-1 alpha-2</small>
+            <span class="count" id="iso-count"></span>
+          </h2>
+          <ul id="iso-flags" class="flags-grid"></ul>
+        </section>
 
-      <section id="non-iso-section" aria-labelledby="non-iso-title">
-        <h2 class="group-title" id="non-iso-title">
-          Other flags <small>regions and organizations</small>
-          <span class="count" id="non-iso-count"></span>
-        </h2>
-        <ul id="non-iso-flags" class="flags-grid"></ul>
-      </section>
+        <section id="non-iso-section" aria-labelledby="non-iso-title">
+          <h2 class="group-title" id="non-iso-title">
+            Other flags <small>regions and organizations</small>
+            <span class="count" id="non-iso-count"></span>
+          </h2>
+          <ul id="non-iso-flags" class="flags-grid"></ul>
+        </section>
 
-      <div class="empty" id="empty-state" hidden>
-        <p>No flags match <strong id="empty-query"></strong>.</p>
-        <button class="link-btn" id="clear-filters" type="button">
-          Clear search and filters
-        </button>
+        <div class="empty" id="empty-state" hidden>
+          <p>No flags match <strong id="empty-query"></strong>.</p>
+          <button class="link-btn" id="clear-filters" type="button">
+            Clear search and filters
+          </button>
+        </div>
       </div>
     </main>
 
@@ -1366,7 +1380,7 @@
                 </button>
               </div>
               <pre><span class="t-tag">&lt;link</span> <span class="t-attr">rel</span>=<span class="t-val">"stylesheet"</span>
-  <span class="t-attr">href</span>=<span class="t-val">"https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.9.0/css/flag-icons.min.css"</span> <span class="t-tag">/&gt;</span></pre>
+<span class="t-attr">href</span>=<span class="t-val">"https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.9.0/css/flag-icons.min.css"</span> <span class="t-tag">/&gt;</span></pre>
             </div>
           </div>
 
@@ -1413,14 +1427,14 @@
                 <span>HTML</span>
                 <button
                   class="icon-btn"
-                  data-copy='<div class="fib fi-gr" style="width: 64px; height: 40px"></div>'
+                  data-copy='<div class="fib fi-gr" style="width: 64px; height: 48px"></div>'
                 >
                   <svg class="icon" aria-hidden="true">
                     <use href="#i-copy" /></svg
                   >Copy
                 </button>
               </div>
-              <pre><span class="t-tag">&lt;div</span> <span class="t-attr">class</span>=<span class="t-val">"fib fi-gr"</span> <span class="t-attr">style</span>=<span class="t-val">"width: 64px; height: 40px"</span><span class="t-tag">&gt;&lt;/div&gt;</span></pre>
+              <pre><span class="t-tag">&lt;div</span> <span class="t-attr">class</span>=<span class="t-val">"fib fi-gr"</span> <span class="t-attr">style</span>=<span class="t-val">"width: 64px; height: 48px"</span><span class="t-tag">&gt;&lt;/div&gt;</span></pre>
             </div>
 
             <div class="preview">
@@ -1618,6 +1632,16 @@
           ? `"${searchInput.value.trim()}"`
           : "these filters";
 
+        // Keep the search in the URL, so it can be shared
+        const url = new URL(location.href);
+        const setParam = (key, value) =>
+          value
+            ? url.searchParams.set(key, value)
+            : url.searchParams.delete(key);
+        setParam("q", searchInput.value.trim());
+        setParam("continent", continent === "all" ? "" : continent);
+        if (url.href !== location.href) history.replaceState(null, "", url);
+
         const filtered = term || continent !== "all";
         status.textContent = !total
           ? `Showing 0 of ${flags.length} flags.`
@@ -1745,6 +1769,10 @@
 
       const init = async () => {
         setFormat(format, false);
+        const params = new URLSearchParams(location.search);
+        searchInput.value = params.get("q") || "";
+        continentSelect.value = params.get("continent") || "all";
+        if (!continentSelect.value) continentSelect.value = "all";
         try {
           const response = await fetch("country.json");
           const countries = await response.json();
@@ -1763,6 +1791,12 @@
 
           $("#stat-total").textContent = flags.length;
           applyFilters();
+          // The flags push the sections below down, so go to the anchor again
+          if (location.hash.length > 1) {
+            document
+              .getElementById(location.hash.slice(1))
+              ?.scrollIntoView({ behavior: "instant" });
+          }
         } catch (error) {
           status.textContent = "Could not load the flags. Please refresh.";
           console.error("Error loading flags:", error);
