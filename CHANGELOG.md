@@ -1,3 +1,7 @@
+# Unreleased
+
+- Update prettier to 3.10.3 (#1554)
+
 # 7.9.0
 
 - Link the author name in the demo page footer to lipis.dev and GitHub (#1546)
