@@ -1,6 +1,6 @@
 # Unreleased
 
-- Improve the README with a class table and notes on size and accessibility
+- Improve the README with a class table and notes on size and accessibility (#1560)
 - Remove Dependabot (#1557)
 - Update sass to 2.2.0 (#1556)
 - Update prettier to 3.10.3 (#1554)
