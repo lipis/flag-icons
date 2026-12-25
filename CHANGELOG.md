@@ -1,5 +1,6 @@
 # Unreleased
 
+- Improve the README with a class table and notes on size and accessibility (#1560)
 - Add a new favicon and improve the search, flag names, usage section and footer of the demo page (#1559)
 - Add a light, system and dark theme switch to the demo page (#1558)
 - Remove Dependabot (#1557)
