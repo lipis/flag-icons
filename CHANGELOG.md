@@ -1,5 +1,6 @@
 # Unreleased
 
+- Publish to npm and create the GitHub release automatically when a version bump lands on main (#1565)
 - Update the flag count on the social sharing image to 270+ (#1561)
 - Improve the README with a class table and notes on size and accessibility (#1560)
 - Add a new favicon and improve the search, flag names, usage section and footer of the demo page (#1559)
