@@ -1,17 +1,38 @@
-# This workflow will run tests using node and then publish a package to npm (via trusted publishing) when a release is created
-# For more information see: https://docs.github.com/en/actions/publishing-packages/publishing-nodejs-packages
+# Release a new version when a version bump in package.json lands on main: publish it to npm, then create the tag and the GitHub release.
+# npm trusted publishing is tied to the name of this file, so renaming it breaks publishing.
 
-name: Node.js Package
+name: Release
 
 on:
-  release:
-    types: [created]
+  push:
+    branches: [main]
+    paths: [package.json]
+
+permissions:
+  contents: read
+
+concurrency: release
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      release: ${{ steps.version.outputs.release }}
     steps:
       - uses: actions/checkout@v7
+      - name: Check if the version is new
+        id: version
+        run: |
+          version=$(jq -r .version package.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          tag=$(git ls-remote --tags origin "refs/tags/v$version")
+          if [ -n "$tag" ]; then
+            echo "v$version is already released"
+            exit 0
+          fi
+          grep -qxF "# $version" CHANGELOG.md || { echo "::error::CHANGELOG.md has no $version section"; exit 1; }
+          echo "release=true" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v7
         with:
           node-version: "lts/*"
@@ -20,6 +41,7 @@ jobs:
 
   publish-npm:
     needs: build
+    if: needs.build.outputs.release == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -31,3 +53,18 @@ jobs:
           node-version: "lts/*"
           registry-url: https://registry.npmjs.org/
       - run: npm publish
+
+  github-release:
+    needs: [build, publish-npm]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          awk -v heading="# $VERSION" '$0 == heading { found = 1; next } /^# / { found = 0 } found' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
