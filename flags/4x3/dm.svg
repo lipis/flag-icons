@@ -6,12 +6,12 @@
   </defs>
   <g fill-rule="evenodd" clip-path="url(#dm-a)" transform="translate(79.7)scale(.94)">
     <path fill="#046a38" d="M-258.3 0H769.2v512H-258.3z"/>
-    <path fill="#ffd600" d="M-260 178.2H772.6v50.1H-260z"/>
-    <path fill="#ffd600" d="M181 0h48.5v512h-48.4z"/>
-    <path fill="#000001" d="M227.8 0h48.4v512h-48.4z"/>
-    <path fill="#000001" d="M-260 226.6H772.6v50.2H-260z"/>
-    <path fill="#fff" d="M-260 276.8H772.6v50.1H-260z"/>
-    <path fill="#fff" d="M276.2 0h48.5v512h-48.5z"/>
+    <path fill="#ffd600" d="M-260 192H772.6v128H-260z"/>
+    <path fill="#000001" d="M-260 234.7H772.6V320H-260z"/>
+    <path fill="#fff" d="M-260 277.3H772.6V320H-260z"/>
+    <path fill="#ffd600" d="M192 0h128v512H192z"/>
+    <path fill="#000001" d="M234.7 0H320v512h-85.3z"/>
+    <path fill="#fff" d="M277.3 0H320v512h-42.7z"/>
     <rect width="273.8" height="275" x="-394.6" y="-393.9" fill="#d50032" ry="137.5" transform="scale(-1)"/>
     <g stroke-width="1pt">
       <path d="m250.5 137 5.6-16 5.1 15.7s17.1.5 17.1.2-13.5 10.3-13.5 10.3l6.1 17.6c-.2-.5-14.8-10.9-14.8-10.9s-14.8 10.4-14.5 10.4 5.6-17 5.6-17l-13.3-10.1 16.6-.3z"/>

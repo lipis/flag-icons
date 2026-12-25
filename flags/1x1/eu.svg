@@ -13,12 +13,12 @@
     </g>
   </defs>
   <path fill="#039" d="M0 0h512v512H0z"/>
-  <g fill="#fc0" transform="translate(256 258.4)scale(25.28395)">
+  <g fill="#fc0" transform="translate(256 256)scale(25.28395)">
     <use xlink:href="#eu-d" width="100%" height="100%" y="-6"/>
     <use xlink:href="#eu-d" width="100%" height="100%" y="6"/>
     <g id="eu-e">
       <use xlink:href="#eu-d" width="100%" height="100%" x="-6"/>
-      <use xlink:href="#eu-d" width="100%" height="100%" transform="rotate(-144 -2.3 -2.1)"/>
+      <use xlink:href="#eu-d" width="100%" height="100%" transform="rotate(216 -2.3 -2.1)"/>
       <use xlink:href="#eu-d" width="100%" height="100%" transform="rotate(144 -2.1 -2.3)"/>
       <use xlink:href="#eu-d" width="100%" height="100%" transform="rotate(72 -4.7 -2)"/>
       <use xlink:href="#eu-d" width="100%" height="100%" transform="rotate(72 -5 .5)"/>

@@ -1,36 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="flag-icons-nz" viewBox="0 0 512 512">
-  <defs>
-    <g id="nz-b">
-      <g id="nz-a">
-        <path d="M0-.3v.5l1-.5z"/>
-        <path d="M.2.3 0-.1l1-.2z"/>
-      </g>
-      <use xlink:href="#nz-a" transform="scale(-1 1)"/>
-      <use xlink:href="#nz-a" transform="rotate(72 0 0)"/>
-      <use xlink:href="#nz-a" transform="rotate(-72 0 0)"/>
-      <use xlink:href="#nz-a" transform="rotate(108)scale(1 -1)"/>
-    </g>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-nz" viewBox="0 0 512 512">
   <path fill="#012169" fill-rule="evenodd" d="M0 0h512v512H0z"/>
-  <g transform="translate(-148.7 90.5)scale(.60566)">
-    <use xlink:href="#nz-b" width="100%" height="100%" fill="#fff" transform="translate(900 120)scale(45.4)"/>
-    <use xlink:href="#nz-b" width="100%" height="100%" fill="#cc142b" transform="matrix(30 0 0 30 900 120)"/>
-  </g>
-  <g transform="rotate(82 418.7 105.1)scale(.60566)">
-    <use xlink:href="#nz-b" width="100%" height="100%" fill="#fff" transform="rotate(-82 519 -457.7)scale(40.4)"/>
-    <use xlink:href="#nz-b" width="100%" height="100%" fill="#cc142b" transform="rotate(-82 519 -457.7)scale(25)"/>
-  </g>
-  <g transform="rotate(82 418.7 105.1)scale(.60566)">
-    <use xlink:href="#nz-b" width="100%" height="100%" fill="#fff" transform="rotate(-82 668.6 -327.7)scale(45.4)"/>
-    <use xlink:href="#nz-b" width="100%" height="100%" fill="#cc142b" transform="rotate(-82 668.6 -327.7)scale(30)"/>
-  </g>
-  <g transform="translate(-148.7 90.5)scale(.60566)">
-    <use xlink:href="#nz-b" width="100%" height="100%" fill="#fff" transform="translate(900 480)scale(50.4)"/>
-    <use xlink:href="#nz-b" width="100%" height="100%" fill="#cc142b" transform="matrix(35 0 0 35 900 480)"/>
-  </g>
+  <path fill="#fff" d="m384 122 16.5 50.8-43.2-31.5h53.4l-43.2 31.5z"/>
+  <path fill="#cc142b" d="m384 131.4 11 33.6-28.7-20.7h35.4L373 165z"/>
+  <path fill="#fff" d="m454 185.8 14.7 45.3-38.5-28h47.6l-38.5 28z"/>
+  <path fill="#cc142b" d="m454 195.4 9 28-23.7-17.3h29.4l-23.8 17.3z"/>
+  <path fill="#fff" d="m302.4 204 16.5 50.9-43.3-31.4h53.5l-43.2 31.4z"/>
+  <path fill="#cc142b" d="m302.4 213.6 10.9 33.6-28.6-20.8H320l-28.6 20.8z"/>
+  <path fill="#fff" d="m384 330.8 18.3 56.4-48-34.9h59.4l-48 35z"/>
+  <path fill="#cc142b" d="m384 340.3 12.7 39.2-33.3-24.2h41.2l-33.3 24.2z"/>
   <path fill="#012169" d="M0 0h256v256H0z"/>
-  <path fill="#fff" d="M0 0h34l222 222v34h-34L0 34Zm222 0h34v34L34 256H0v-34Z"/>
-  <path fill="#c8102e" d="M150.7 128 256 233.3V256L128 128ZM128 150.7 22.7 256H0l128-128ZM0 0l128 128h-22.7L0 22.7Zm233.3 0H256L128 128v-22.7Z"/>
-  <path fill="#fff" d="M88 0v256h80V0zM0 88v80h256V88z"/>
-  <path fill="#c8102e" d="M104 0v256h48V0zM0 104v48h256v-48z"/>
+  <path fill="#fff" d="M0 0h36.2L256 219.8V256h-36.2L0 36.2Zm219.8 0H256v36.2L36.2 256H0v-36.2Z"/>
+  <path fill="#c8102e" d="M152.1 128 256 231.9V256L128 128ZM128 152.1 24.1 256H0l128-128ZM0 0l128 128h-24.1L0 24.1Zm231.9 0H256L128 128v-24.1Z"/>
+  <path fill="#fff" d="M85.3 0v256h85.3V0zM0 85.3v85.3h256V85.3z"/>
+  <path fill="#c8102e" d="M102.4 0v256h51.2V0zM0 102.4v51.2h256v-51.2z"/>
 </svg>
