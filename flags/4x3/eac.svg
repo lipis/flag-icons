@@ -1,13 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="flag-icons-eac" viewBox="0 0 640 480">
-  <path id="eac-a" fill="#fff" fill-opacity="1" fill-rule="nonzero" stroke="none" stroke-dasharray="none" stroke-miterlimit="4" stroke-opacity="1" stroke-width="3.1" d="M0 326.4h640V348H0z"/>
-  <use xlink:href="#eac-a" width="600" height="330" transform="translate(0 -194.4)"/>
-  <path id="eac-b" fill="#0087ff" fill-opacity="1" fill-rule="nonzero" stroke="none" stroke-dasharray="none" stroke-miterlimit="4" stroke-opacity="1" stroke-width="3.1" d="M0 348h640v132H0z"/>
-  <use xlink:href="#eac-b" width="600" height="330" transform="translate(0 -348)"/>
-  <path fill="red" d="M0 290.4h640v36H0z"/>
-  <path fill="#000001" d="M0 153.6h640v36H0z"/>
+  <path fill="#0087ff" d="M0 0h640v480H0z"/>
+  <path fill="#fff" d="M0 132h640v216H0z"/>
+  <path fill="#000001" d="M0 153.6h640V250H0z"/>
+  <path fill="red" d="M0 230h640v96.4H0z"/>
+  <path fill="#008300" d="M0 189.6h640v100.8H0z"/>
   <path fill="#ff0" d="M0 206.4h640v67.2H0z"/>
-  <path id="eac-c" fill="#008300" fill-opacity="1" fill-rule="nonzero" stroke="none" stroke-dasharray="none" stroke-miterlimit="4" stroke-opacity="1" stroke-width="3.1" d="M0 273.6h640v16.8H0z"/>
-  <use xlink:href="#eac-c" width="600" height="330" transform="translate(0 -84)"/>
   <g transform="translate(41.1 674.6)scale(.87273)">
     <path fill="#fff" stroke="#000" stroke-width="2" d="M319.6-589.5a80 80 0 0 0-56.7 136.3l-34.2 11 3.1 7.8-11 2.4 8 25.6h181.6l7.9-25.6-11-2.4 3.1-7.9-34.2-10.9a80 80 0 0 0-56.6-136.3z"/>
     <path fill="#008300" d="m230.5-431.6 7 22.6h164.2l6.9-22.6z"/>

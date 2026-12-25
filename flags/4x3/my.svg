@@ -1,26 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-my" viewBox="0 0 640 480">
-  <g clip-path="url(#my-a)">
-    <path fill="#c00" d="M0 0h640v480H0z"/>
-    <path fill="#c00" d="M0 0h640v34.3H0z"/>
-    <path fill="#fff" d="M0 34.3h640v34.3H0z"/>
-    <path fill="#c00" d="M0 68.6h640v34.3H0z"/>
-    <path fill="#fff" d="M0 102.9h640V137H0z"/>
-    <path fill="#c00" d="M0 137.1h640v34.3H0z"/>
-    <path fill="#fff" d="M0 171.4h640v34.3H0z"/>
-    <path fill="#c00" d="M0 205.7h640V240H0z"/>
-    <path fill="#fff" d="M0 240h640v34.3H0z"/>
-    <path fill="#c00" d="M0 274.3h640v34.3H0z"/>
-    <path fill="#fff" d="M0 308.6h640v34.3H0z"/>
-    <path fill="#c00" d="M0 342.9h640V377H0z"/>
-    <path fill="#fff" d="M0 377.1h640v34.3H0z"/>
-    <path fill="#c00" d="M0 411.4h640v34.3H0z"/>
-    <path fill="#fff" d="M0 445.7h640V480H0z"/>
-    <path fill="#006" d="M0 .5h320v274.3H0z"/>
-    <path fill="#fc0" d="m207.5 73.8 6 40.7 23-34-12.4 39.2 35.5-20.8-28.1 30 41-3.2-38.3 14.8 38.3 14.8-41-3.2 28.1 30-35.5-20.8 12.3 39.3-23-34.1-6 40.7-5.9-40.7-23 34 12.4-39.2-35.5 20.8 28-30-41 3.2 38.4-14.8-38.3-14.8 41 3.2-28.1-30 35.5 20.8-12.4-39.3 23 34.1zm-33.3 1.7a71 71 0 0 0-100 65 71 71 0 0 0 100 65 80 80 0 0 1-83.2 6.2 80 80 0 0 1-43.4-71.2 80 80 0 0 1 126.6-65"/>
-  </g>
-  <defs>
-    <clipPath id="my-a">
-      <path fill="#fff" d="M0 0h640v480H0z"/>
-    </clipPath>
-  </defs>
+  <path fill="#c00" d="M0 0h640v480H0z"/>
+  <path fill="#fff" d="M0 34.3h640V480H0z"/>
+  <path fill="#c00" d="M0 68.6h640V480H0z"/>
+  <path fill="#fff" d="M0 102.9h640V480H0z"/>
+  <path fill="#c00" d="M0 137.1h640V480H0z"/>
+  <path fill="#fff" d="M0 171.4h640V480H0z"/>
+  <path fill="#c00" d="M0 205.7h640V480H0z"/>
+  <path fill="#fff" d="M0 240h640v240H0z"/>
+  <path fill="#c00" d="M0 260h319v14.3h321V480H0z"/>
+  <path fill="#fff" d="M0 308.6h640V480H0z"/>
+  <path fill="#c00" d="M0 342.9h640V480H0z"/>
+  <path fill="#fff" d="M0 377.1h640V480H0z"/>
+  <path fill="#c00" d="M0 411.4h640V480H0z"/>
+  <path fill="#fff" d="M0 445.7h640V480H0z"/>
+  <path fill="#006" d="M0 0h320v274.3H0z"/>
+  <path fill="#fc0" d="m215.3 58 7.1 48.3L249.7 66 235 112.4 277.2 88l-33.4 35.5 48.6-3.9-45.4 17.6 45.4 17.6-48.6-3.9 33.4 35.6L235 162l14.7 46.5-27.3-40.4-7 48.2-7.1-48.2-27.3 40.4 14.6-46.5-42 24.5 33.3-35.6-48.6 4 45.4-17.7-45.4-17.6 48.6 4L153.5 88l42.1 24.5L181 66l27.3 40.4zm-39.5 2a84.3 84.3 0 1 0 0 154.2 94.9 94.9 0 1 1 0-154.1"/>
 </svg>

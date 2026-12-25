@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-kp" viewBox="0 0 512 512">
   <path fill="#034da2" d="M0 0h512v512H0z"/>
-  <path fill="#fff" d="M0 85.3h512v341.3H0z"/>
-  <path fill="#ec1d25" d="M0 99.6h512v312.9H0z"/>
-  <circle cx="227.6" cy="256" r="113.8" fill="#fff"/>
-  <path fill="#ec1d25" d="m227.6 145.7 24.7 76.2h80.1L267.6 269l24.8 76.2-64.8-47.1-64.9 47.1 24.8-76.2-64.8-47.1h80.1z"/>
+  <path fill="#fff" d="M0 85.3h512v341.4H0z"/>
+  <path fill="#ec1d25" d="M0 109.5h512v293H0z"/>
+  <circle cx="204.8" cy="256" r="113.8" fill="#fff"/>
+  <path fill="#ec1d25" d="m204.8 145.8 64.8 199.4L100 221.9h209.6L140 345.2z"/>
 </svg>
