@@ -44,7 +44,7 @@ import "flag-icons/css/flag-icons.min.css";
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.9.0/css/flag-icons.min.css"
+  href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.10.0/css/flag-icons.min.css"
 />
 ```
 

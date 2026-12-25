@@ -1,4 +1,4 @@
-# Unreleased
+# 7.10.0
 
 - Publish to npm and create the GitHub release automatically when a version bump lands on main (#1565)
 - Give the emblems of 40 flags their official size, update the flags of North Korea and Eritrea, and close thin gaps between the bands of 57 flags (#1563)
