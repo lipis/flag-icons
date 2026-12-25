@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-mn" viewBox="0 0 640 480">
   <path fill="#da2032" d="M0 0h640v480H0Z"/>
   <path fill="#0066b3" d="M213.3 0h213.4v480H213.3Z"/>
-  <g fill="#ffd900" transform="translate(0 -12.3)">
+  <g fill="#ffd900" transform="translate(-10.5 -37.3)scale(1.0989)">
     <circle cx="106.7" cy="181.8" r="40"/>
     <circle cx="106.7" cy="163.6" r="43.6" fill="#da2032"/>
     <circle cx="106.7" cy="170.9" r="29.1"/>
