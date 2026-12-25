@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-fj" viewBox="0 0 640 480">
-  <path fill="#68bfe5" d="M0 0v480h640V0z"/>
+  <path fill="#68bfe5" d="M0 0h640v480H0z"/>
   <g stroke-miterlimit="4.8">
     <path fill="#fff" d="M399.4 136.5v136.4c0 44.6 80.6 71 80.6 71s80.5-26.4 80.5-71V136.5z"/>
     <path fill="#d21034" d="M468.8 184.5v61.3h-69.4v22.3h69.4v71.5L480 344l11.1-4.2v-71.4h69.4v-22.5h-69.4v-61.4z"/>

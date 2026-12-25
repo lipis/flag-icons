@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-za" viewBox="0 0 512 512">
-  <g fill-rule="evenodd" stroke-width="1pt">
-    <path fill="#000001" d="M0 407.8V104.4l225.9 151.7z"/>
-    <path fill="#000c8a" d="m154 512 253.7-170.5h360.2V512z"/>
-    <path fill="#e1392d" d="M137.9 0h630v170.8H407.6S141.2-1.7 137.9 0"/>
-    <path fill="#ffb915" d="M0 64v40.4L225.9 256-.1 407.8V448l284.5-192z"/>
-    <path fill="#007847" d="M0 64V0h95l301.2 204H768v104.2H396.2L94.9 512h-95v-64l284.5-191.9z"/>
-    <path fill="#fff" d="M94.9 0H154l253.6 170.7h360.2V204H396.2zm0 512H154l253.6-170.5h360.2v-33.2H396.2z"/>
-  </g>
+  <path fill="#e1392d" d="M0 0h512v512H0z"/>
+  <path fill="#000c8a" d="M0 256h512v256H0z"/>
+  <path fill="#fff" d="M0 0h153.8l256 170.7H512v170.6H409.8L153.8 512H0V409.4L230.2 256 0 102.6z"/>
+  <path fill="#ffb915" d="M0 30.8 337.9 256 0 481.2z"/>
+  <path fill="#000001" d="M0 102.6 230.2 256 0 409.4z"/>
+  <path fill="#007847" d="M0 0h92.3l307.2 204.8H512v102.4H399.5L92.3 512H0v-61.5L291.7 256 0 61.5z"/>
 </svg>
