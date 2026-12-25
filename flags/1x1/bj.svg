@@ -6,8 +6,8 @@
   </defs>
   <g clip-path="url(#bj-a)" transform="translate(-52 118.4)scale(.7688)">
     <g fill-rule="evenodd" stroke-width="1pt">
-      <path fill="#008751" d="M0-154h333v666H0z"/>
-      <path fill="#fcd116" d="M333-154h666v333H333z"/>
+      <path fill="#008751" d="M0-154h999v666H0z"/>
+      <path fill="#fcd116" d="M333-154h666v666H333z"/>
       <path fill="#e8112d" d="M333 179h666v333H333z"/>
     </g>
   </g>

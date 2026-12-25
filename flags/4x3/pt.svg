@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="flag-icons-pt" viewBox="0 0 640 480">
-  <path fill="red" d="M256 0h384v480H256z"/>
+  <path fill="red" d="M0 0h640v480H0z"/>
   <path fill="#060" d="M0 0h256v480H0z"/>
   <g fill="#ff0" fill-rule="evenodd" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".7">
     <path d="M350.9 315.2c-36.7-1.1-204.6-105.9-205.7-122.7l9.2-15.3c16.7 24.2 188.3 126.1 205.2 122.5z"/>

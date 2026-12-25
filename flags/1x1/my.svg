@@ -7,7 +7,7 @@
   <path fill="#fff" d="M0 182.9h512V512H0z"/>
   <path fill="#c00" d="M0 219.4h512V512H0z"/>
   <path fill="#fff" d="M0 256h512v256H0z"/>
-  <path fill="#c00" d="M0 292.6h512V512H0z"/>
+  <path fill="#c00" d="M0 280h255v12.6h257V512H0z"/>
   <path fill="#fff" d="M0 329.1h512V512H0z"/>
   <path fill="#c00" d="M0 365.7h512V512H0z"/>
   <path fill="#fff" d="M0 402.3h512V512H0z"/>

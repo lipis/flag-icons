@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="flag-icons-et" viewBox="0 0 512 512">
-  <path fill="#078930" d="M0 0h512v170.7H0z"/>
-  <path fill="#fcdd09" d="M0 170.7h512v170.6H0z"/>
+  <path fill="#078930" d="M0 0h512v512H0z"/>
+  <path fill="#fcdd09" d="M0 170.7h512V512H0z"/>
   <path fill="#da121a" d="M0 341.3h512V512H0z"/>
   <g transform="translate(256 256)scale(1.42222)">
     <circle r="120" fill="#0f47af"/>

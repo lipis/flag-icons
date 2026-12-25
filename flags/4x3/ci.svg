@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-ci" viewBox="0 0 640 480">
   <g fill-rule="evenodd">
-    <path fill="#009a44" d="M426.8 0H640v480H426.8z"/>
-    <path fill="#ff8200" d="M0 0h212.9v480H0z"/>
-    <path fill="#fff" d="M212.9 0h214v480h-214z"/>
+    <path fill="#ff8200" d="M0 0h640v480H0z"/>
+    <path fill="#fff" d="M213.3 0H640v480H213.3z"/>
+    <path fill="#009a44" d="M426.7 0H640v480H426.7z"/>
   </g>
 </svg>
