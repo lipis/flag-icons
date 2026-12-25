@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-pa" viewBox="0 0 512 512">
   <path fill="#fff" d="M0 0h512v512H0z"/>
   <path fill="#da121a" d="M256 0h256v256H256z"/>
-  <path fill="#072357" d="M0 256h256v256H0z"/>
-  <path fill="#072357" fill-rule="evenodd" d="m174.9 190.8-46.5-29.2-46.2 29.5 17.2-48-46.2-29.6 57.1-.4L128 65.3l18.1 47.7h57.1l-45.9 30z"/>
-  <path fill="#da121a" fill-rule="evenodd" d="m430.6 446.4-46.4-29.2-46.3 29.5 17.2-48-46.2-29.5 57.2-.4 17.7-47.8 18 47.7H459l-46 30z"/>
+  <path fill="#072357" d="M0 256h256v256H0zM128 64l41.6 128-108.9-79.1h134.6l-108.9 79z"/>
+  <path fill="#da121a" d="m384 320 41.6 128-108.9-79.1h134.6l-108.9 79z"/>
 </svg>

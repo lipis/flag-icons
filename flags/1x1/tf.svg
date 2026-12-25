@@ -1,15 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="flag-icons-tf" viewBox="0 0 512 512">
-  <defs>
-    <path id="tf-a" fill="#fff" d="m0-21 12.3 38L-20-6.5h40L-12.3 17z"/>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-tf" viewBox="0 0 512 512">
   <path fill="#002395" d="M0 0h512v512H0z"/>
-  <path fill="#fff" d="M0 0h312.3v210H0z"/>
-  <path fill="#002395" d="M0 0h102.4v204.8H0z"/>
-  <path fill="#ed2939" d="M204.8 0h102.4v204.8H204.8z"/>
-  <path fill="#fff" d="m282.4 234.2 16.5 26.3h46.9V352l-35.3-55-47.3 75.5h23l24.4-43.5 49.9 89.6 49.9-89.6 24.3 43.5h23L410.5 297l-35.2 55v-50.6h21.1l15.7-25h-36.8v-16h46.9l16.5-26.2zm55 112h-51.2v18h51.2zm97.3 0h-51.2v18h51.2z"/>
-  <use xlink:href="#tf-a" width="100%" height="100%" x="416" y="362" transform="translate(-172)scale(1.28)"/>
-  <use xlink:href="#tf-a" width="100%" height="100%" x="371" y="328" transform="translate(-172)scale(1.28)"/>
-  <use xlink:href="#tf-a" width="100%" height="100%" x="461" y="328" transform="translate(-172)scale(1.28)"/>
-  <use xlink:href="#tf-a" width="100%" height="100%" x="333" y="227" transform="translate(-172)scale(1.28)"/>
-  <use xlink:href="#tf-a" width="100%" height="100%" x="499" y="227" transform="translate(-172)scale(1.28)"/>
+  <path fill="#fff" d="M0 0h256v256H0z"/>
+  <path fill="#002395" d="M0 0h84.2v252.6H0z"/>
+  <path fill="#ed2939" d="M168.4 0h84.2v252.6h-84.2z"/>
+  <g fill="#fff">
+    <path d="m343 273 5.9 15.4h27.4V379l-8.5 12 16.2 39 16.2-39.3-8.5-12v-63h17l5.8-15.4h-22.8v-12H419l6-15.3zm-40.3 34.2 8.6 6.4-3.2 10.1 8.5-6.2 8.4 6.2-3.2-10.1 8.6-6.4h-10.6l-3.2-10.2-3.3 10.2Zm134.9 0 8.6 6.4-3.2 10.1 8.4-6.2 8.5 6.2-3.2-10.1 8.5-6.4h-10.5l-3.3-10.2-3.2 10.2zm-93.8 119-3.2 10.1 8.4-6.2 8.5 6.2-3.3-10.1 8.6-6.4h-10.6l-3.2-10.2-3.2 10.2h-10.6zm70 0-3.2 10.1 8.4-6.2 8.4 6.2-3.2-10.1 8.6-6.4h-10.6l-3.2-10.2-3.2 10.2h-10.6zm-35 35.9-3.2 10.1 8.4-6.2 8.5 6.2-3.3-10.1 8.6-6.4h-10.6l-3.2-10.2-3.2 10.2h-10.6z"/>
+    <path d="M340.5 380.6h23.9l3.4 10.2h20.5l-25.6-66.5h-20.5l-25.6 66.5H337zm3.4-15.4 8.5-25.6 8.6 25.6z"/>
+    <path d="M403.6 380.6h24l3.3 10.2h20.5l-25.6-66.5h-20.5l-25.6 66.5h20.5zm3.4-15.4 8.6-25.6 8.5 25.6z"/>
+  </g>
 </svg>

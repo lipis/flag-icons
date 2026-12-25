@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-tz" viewBox="0 0 512 512">
   <path fill="#1eb53a" d="M0 0h512L0 512z"/>
   <path fill="#00a3dd" d="M512 0v512H0z"/>
-  <path fill="#fcd116" d="M0 512V359.9L359.9 0H512v152.1L152.1 512z"/>
-  <path fill="#000001" d="M0 512V405L405 0h107v107L107 512z"/>
+  <path fill="#fcd116" d="M0 512V368.7L368.7 0H512v143.3L143.3 512z"/>
+  <path fill="#000001" d="M0 512v-98L414 0h98v98L98 512z"/>
 </svg>

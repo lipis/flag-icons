@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-fo" viewBox="0 0 640 480">
   <path fill="#fff" d="M0 0h640v480H0z"/>
-  <path fill="#003897" d="M0 180h172.7V0h120v180H640v120H292.7v180h-120V300H0z"/>
-  <path fill="#d72828" d="M0 210h202.7V0h60v210H640v60H262.7v210h-60V270H0z"/>
+  <path fill="#003897" d="M0 180h180V0h120v180h340v120H300v180H180V300H0z"/>
+  <path fill="#d72828" d="M0 210h210V0h60v210h370v60H270v210h-60V270H0z"/>
 </svg>

@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-cu" viewBox="0 0 512 512">
-  <g fill-rule="evenodd">
-    <path fill="#002a8f" d="M0 0h770v513.4H0z"/>
-    <path fill="#fff" d="M0 102.7h770v102.6H0zM0 308h770v102.7H0z"/>
-    <path fill="#cb1515" d="m0 0 441.8 256.4-441.9 256z"/>
-    <path fill="#fff" d="m194.2 326.4-47.6-35.6-47.3 35.9 17.6-58.3-47.3-36 58.5-.5 18.1-58.1 18.6 58h58.4l-47 36.4z"/>
-  </g>
+  <path fill="#002a8f" d="M0 0h512v512H0z"/>
+  <path fill="#fff" d="M0 102.4h512V512H0z"/>
+  <path fill="#002a8f" d="M0 204.8h512V512H0z"/>
+  <path fill="#fff" d="M0 307.2h512V512H0z"/>
+  <path fill="#002a8f" d="M0 409.6h512V512H0z"/>
+  <path fill="#cb1515" d="m0 0 443.4 256L0 512z"/>
+  <path fill="#fff" d="M147.8 170.7 198 325 66.6 229.6H229L97.6 325z"/>
 </svg>
