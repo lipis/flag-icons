@@ -2,7 +2,7 @@
   <path fill="#d21034" d="M0 0h512v512H0z"/>
   <path fill="#00209f" d="M0 0h512v256H0z"/>
   <g fill="#f1b517" stroke="#000" stroke-width=".2">
-    <path fill="#fff" stroke="none" d="M105.5 136h301v239.6h-301z"/>
+    <path fill="#fff" stroke="none" d="M105.5 136h301v230h-301z"/>
     <path fill="#016a16" stroke="#016a16" stroke-width=".6" d="M316.6 309.3 255 311l-61.1.6s-31.3 11.7-44.2 14.4-11.2 6.7-21 8.9c-8 1.9-9 2.4-13.7 2.6-2.7.2-6.1 2.4-9.6 4.8v33.2h301V344a60 60 0 0 0-9.6-3.9c-4.3-1.5-7.5-3.1-15.3-5-9.9-2.2-8.2-6.3-21-9s-44-16.7-44-16.7z"/>
     <g transform="translate(-539 -221)scale(3.17973)">
       <g id="ht-a">
