@@ -1,26 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="flag-icons-ve" viewBox="0 0 640 480">
-  <defs>
-    <g id="ve-d" transform="translate(0 -36)">
-      <g id="ve-c">
-        <g id="ve-b">
-          <path id="ve-a" fill="#fff" d="M0-5-1.5-.2l2.8.9z"/>
-          <use xlink:href="#ve-a" width="180" height="120" transform="scale(-1 1)"/>
-        </g>
-        <use xlink:href="#ve-b" width="180" height="120" transform="rotate(72)"/>
-      </g>
-      <use xlink:href="#ve-b" width="180" height="120" transform="rotate(-72)"/>
-      <use xlink:href="#ve-c" width="180" height="120" transform="rotate(144)"/>
-    </g>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-ve" viewBox="0 0 640 480">
   <path fill="#cf142b" d="M0 0h640v480H0z"/>
   <path fill="#00247d" d="M0 0h640v320H0z"/>
   <path fill="#fc0" d="M0 0h640v160H0z"/>
-  <g id="ve-f" transform="matrix(4 0 0 4 320 336)">
-    <g id="ve-e">
-      <use xlink:href="#ve-d" width="180" height="120" transform="rotate(10)"/>
-      <use xlink:href="#ve-d" width="180" height="120" transform="rotate(30)"/>
-    </g>
-    <use xlink:href="#ve-e" width="180" height="120" transform="rotate(40)"/>
-  </g>
-  <use xlink:href="#ve-f" width="180" height="120" transform="rotate(-80 320 336)"/>
+  <path fill="#fff" d="m172.2 278.8 38 3.7-32.9 19.3 15.2-35 8.2 37.2zm29-44.6 34.6 15.8-37.2 7.6 25.7-28-4.4 37.7zm41.9-32.7 27.6 26.2-37.7-5 33.4-18.2-16.3 34.4zm50.3-17.3 17.6 33.7-34-17 37.4-6.3-26.6 27.2zm53.2 0 5.6 37.6-26.6-27.2L363 201l-34 17zm50.3 17.3-7 37.4-16.3-34.4 33.4 18.2-37.7 5zm41.9 32.7L420 267.3l-4.4-37.8 25.8 28-37.3-7.5zm29 44.6L439.3 304l8.2-37.1 15.2 34.9-32.8-19.3z"/>
 </svg>
