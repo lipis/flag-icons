@@ -7,24 +7,33 @@
     <meta name="robots" content="noindex" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#2b8a3e" />
-    <link rel="icon" href="/favicon.ico" />
+
+    <!-- Apply the saved theme before the first paint -->
+    <script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem("flag-icons:theme") || "system";
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link href="/css/flag-icons.min.css" rel="stylesheet" />
 
     <style>
       :root {
-        --brand: #2b8a3e;
-        --bg: #f8f9fa;
-        --muted: #5c636a;
+        color-scheme: light dark;
+        --brand: light-dark(#2b8a3e, #51cf66);
+        --bg: light-dark(#f8f9fa, #121416);
+        --muted: light-dark(#5c636a, #a4abb3);
         --radius: 10px;
         --radius-sm: 6px;
       }
 
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --brand: #51cf66;
-          --bg: #121416;
-          --muted: #a4abb3;
-        }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
       }
 
       *,
