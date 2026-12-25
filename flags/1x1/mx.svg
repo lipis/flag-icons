@@ -8,8 +8,8 @@
       <stop offset="1" stop-color="#f15770"/>
     </linearGradient>
   </defs>
-  <path fill="#ce1126" d="M341.3 0H512v512H341.3z"/>
-  <path fill="#fff" d="M170.7 0h170.6v512H170.7z"/>
+  <path fill="#ce1126" d="M0 0h512v512H0z"/>
+  <path fill="#fff" d="M0 0h341.3v512H0z"/>
   <path fill="#006847" d="M0 0h170.7v512H0z"/>
   <path fill="#fcca3e" stroke="#aa8c30" stroke-width=".2" d="m284.6 295.6.2 3.5 1.4-.9-1-3z"/>
   <circle cx="284.5" cy="294.6" r="1.1" fill="#fcca3e" stroke="#aa8c30" stroke-width=".2"/>

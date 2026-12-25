@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-si" viewBox="0 0 512 512">
   <path fill="#fff" fill-rule="evenodd" d="M-62 0H962v512H-62z"/>
-  <path fill="#d50000" fill-rule="evenodd" d="M-62 341.4H962V512H-62z"/>
+  <path fill="#d50000" fill-rule="evenodd" d="M-62 213.3H962V512H-62z"/>
   <path fill="#0000bf" fill-rule="evenodd" d="M-62 170.7H962v170.7H-62z"/>
   <g fill-rule="evenodd" stroke-width="1pt">
     <path fill="#d50000" d="M195 100.5c-3.7 61.6-5.7 95.3-14 110.9-9 16.7-17.8 29-53 43.8-35.2-14.8-44-27-53-43.8-8.2-15.6-10.3-49.3-13.9-110.9l5.2-2c10.4-3.5 18.3-6.4 24-7.7 8.3-2 15.3-4.2 37.6-4.7 22.2.4 29.2 2.8 37.5 4.7q8.8 2.2 24.3 7.8z"/>

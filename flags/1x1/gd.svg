@@ -12,8 +12,8 @@
     </g>
   </defs>
   <path fill="#ce1126" d="M0 0h512v512H0z"/>
-  <path fill="#007a5e" d="M71.7 71.7h368.6v368.6H71.7z"/>
-  <path fill="#fcd116" d="M71.7 71.7h368.6L71.7 440.4h368.6z"/>
+  <path fill="#007a5e" d="m71.7 71.7 184.3 90 184.3-90v368.6l-184.3-90-184.3 90z"/>
+  <path fill="#fcd116" d="M71.7 71.7h368.6L71.7 440.3h368.6z"/>
   <circle cx="255.9" cy="256.1" r="61.4" fill="#ce1126"/>
   <use xlink:href="#gd-c" width="100%" height="100%" transform="translate(256 256)scale(56.32)"/>
   <use xlink:href="#gd-d" width="100%" height="100%" x="-100" transform="translate(-16.4 -.1)"/>
