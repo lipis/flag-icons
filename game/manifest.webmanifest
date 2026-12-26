@@ -1,0 +1,41 @@
+{
+  "id": "/game/",
+  "name": "Flag the World",
+  "short_name": "Flag World",
+  "description": "Learn the flags, capitals and places of 197 countries, one small area at a time.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b2233",
+  "theme_color": "#0b2233",
+  "categories": ["education", "games"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Learn", "url": "./?play=learn" },
+    { "name": "Daily", "url": "./?play=daily" },
+    { "name": "Sprint", "url": "./?play=sprint" }
+  ]
+}

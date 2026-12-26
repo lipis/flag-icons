@@ -6,7 +6,7 @@
 
 A curated collection of all country flags in SVG, plus the CSS to use them with a single class. Every flag comes in 4:3 and 1:1.
 
-**[Browse and search all the flags](https://flagicons.lipis.dev)**
+**[Browse and search all the flags](https://flagicons.lipis.dev)** or **[play Flag the World](https://flagicons.lipis.dev/game/)**, a game to learn them.
 
 <p>
   <img src="flags/4x3/gr.svg" alt="Greece" width="64" />
@@ -194,6 +194,7 @@ Found a wrong flag, or want to add one? See [CONTRIBUTING.md](CONTRIBUTING.md) f
 
 - This project wouldn't exist without the awesome and now deleted collection of SVG flags by [koppi](https://github.com/koppi).
 - Thank you [Andrejs Abrickis](https://twitter.com/andrejsabrickis) for providing the `flag-icons` name on [npm](https://www.npmjs.com/package/flag-icons).
+- The map in the game is made with [Natural Earth](https://www.naturalearthdata.com).
 
 ## License
 

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Flag the World: learn every flag, capital and country</title>
+    <meta
+      name="description"
+      content="A free game to learn the flags, capitals and places of 197 countries, one small area at a time. Every country you learn puts its flag on your globe."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content="#eef4f7"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0c1318"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <!-- Apply the saved theme before the first paint -->
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("flag-icons:theme") || "system";
+      } catch {}
+    </script>
+
+    <!-- App -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Flag World" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Flag the World" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://flagicons.lipis.dev/game/" />
+    <meta property="og:title" content="Flag the World" />
+    <meta
+      property="og:description"
+      content="Learn the flags, capitals and places of 197 countries. Every country you learn puts its flag on your globe."
+    />
+    <meta
+      property="og:image"
+      content="https://flagicons.lipis.dev/game/og.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Flag the World: a globe where every country is filled with its own flag"
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Flag the World" />
+    <meta
+      name="twitter:description"
+      content="Learn the flags, capitals and places of 197 countries. Every country you learn puts its flag on your globe."
+    />
+    <meta
+      name="twitter:image"
+      content="https://flagicons.lipis.dev/game/og.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Flag the World: a globe where every country is filled with its own flag"
+    />
+
+    <link rel="canonical" href="https://flagicons.lipis.dev/game/" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preload" href="world.json" as="fetch" crossorigin />
+    <link rel="modulepreload" href="game.js" />
+    <link rel="modulepreload" href="globe.js" />
+    <link rel="modulepreload" href="quiz.js" />
+    <link rel="modulepreload" href="progress.js" />
+    <link rel="modulepreload" href="countries.js" />
+    <script type="module" src="game.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-flags" viewBox="0 0 24 24">
+        <path d="M5 21V4M5 5c4.5-2.5 8.5 2.5 14 0v9.5c-5.5 2.5-9.5-2.5-14 0" />
+      </symbol>
+      <symbol id="i-capitals" viewBox="0 0 24 24">
+        <path
+          d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9-4.3-4.1 5.9-.8z"
+        />
+      </symbol>
+      <symbol id="i-map" viewBox="0 0 24 24">
+        <path
+          d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21zM12 12.3a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"
+        />
+      </symbol>
+      <symbol id="i-shapes" viewBox="0 0 24 24">
+        <path
+          d="m4.5 6 5-2 3.5 2.5L18.5 5l1.5 6-3 3.5.5 5-5.5-.5L8.5 16l-4-1 1.5-4.5z"
+        />
+      </symbol>
+      <symbol id="i-learn" viewBox="0 0 24 24">
+        <path
+          d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13C17 4.5 14 5 12 6.5zm0 0v13"
+        />
+      </symbol>
+      <symbol id="i-test" viewBox="0 0 24 24">
+        <path
+          d="M12 20S4 15 4 9.4C4 6.9 5.9 5 8.2 5c1.6 0 3 .9 3.8 2.3C12.8 5.9 14.2 5 15.8 5 18.1 5 20 6.9 20 9.4 20 15 12 20 12 20z"
+        />
+      </symbol>
+      <symbol id="i-sprint" viewBox="0 0 24 24">
+        <path
+          d="M12 21a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zm0-11v3.5l2.3 1.7M9.5 3h5M12 3v3"
+        />
+      </symbol>
+      <symbol id="i-daily" viewBox="0 0 24 24">
+        <path
+          d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10.5h16M8 3.5v4M16 3.5v4"
+        />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.5 4.5L19 7.5" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24">
+        <path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6.5h14V13" />
+      </symbol>
+      <symbol id="i-install" viewBox="0 0 24 24">
+        <path d="M12 4v11m0 0-4-4m4 4 4-4M5 19.5h14" />
+      </symbol>
+      <symbol id="i-back" viewBox="0 0 24 24">
+        <path d="M14.5 6 8.5 12l6 6" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <path
+          d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"
+        />
+      </symbol>
+      <symbol id="i-system" viewBox="0 0 24 24">
+        <path d="M4 5h16v11H4zM9 20h6M12 16v4" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" />
+      </symbol>
+    </svg>
+
+    <canvas
+      id="globe"
+      tabindex="0"
+      role="application"
+      aria-label="Globe. Turn it with the arrow keys, zoom with plus and minus, and press Enter to pick the country under the cross."
+    ></canvas>
+
+    <header class="bar">
+      <h1 class="brand">
+        <img src="icons/icon.svg" alt="" width="30" height="30" />
+        Flag the World
+      </h1>
+      <div class="bar-end">
+        <button
+          class="pill"
+          id="install"
+          type="button"
+          aria-label="Install"
+          title="Install"
+          hidden
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-install" /></svg>
+          <span>Install</span>
+        </button>
+        <div class="themes" role="group" aria-label="Theme">
+          <button
+            type="button"
+            data-theme-choice="light"
+            aria-label="Light theme"
+            title="Light theme"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-sun" /></svg>
+          </button>
+          <button
+            type="button"
+            data-theme-choice="system"
+            aria-label="System theme"
+            title="System theme"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-system" /></svg>
+          </button>
+          <button
+            type="button"
+            data-theme-choice="dark"
+            aria-label="Dark theme"
+            title="Dark theme"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="tools" id="tools">
+      <button
+        type="button"
+        data-zoom="1.5"
+        aria-label="Zoom in"
+        title="Zoom in"
+      >
+        <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+      </button>
+      <button
+        type="button"
+        data-zoom="0.667"
+        aria-label="Zoom out"
+        title="Zoom out"
+      >
+        <svg class="icon" aria-hidden="true"><use href="#i-minus" /></svg>
+      </button>
+    </div>
+
+    <main class="panel" id="panel">
+      <p class="loading">Loading the world…</p>
+      <noscript><p>The game needs JavaScript to run.</p></noscript>
+    </main>
+
+    <p class="toast" id="toast" role="status"></p>
+    <p class="visually-hidden" id="live" aria-live="polite"></p>
+
+    <dialog class="dialog" id="reset">
+      <form method="dialog">
+        <h2>Take down all your flags?</h2>
+        <p>
+          This clears everything you have learned, your stars and your scores.
+        </p>
+        <div class="row">
+          <button class="button" value="no">Keep them</button>
+          <button class="button danger" value="yes">Start over</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
