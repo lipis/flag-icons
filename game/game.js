@@ -799,7 +799,11 @@ function finish() {
   round.over = true;
   clearTimeout(timer);
   playedToday();
-  navigator.storage?.persist?.();
+  // Browsers keep the data of an app for longer if it asks. In a tab this could
+  // open a question, so don't.
+  if (matchMedia("(display-mode: standalone)").matches) {
+    navigator.storage?.persist?.();
+  }
   const ends = {
     learn: renderLearnEnd,
     test: renderTestEnd,

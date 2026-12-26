@@ -314,6 +314,8 @@ button {
   padding: 1rem;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
 }
 
 .loading,
@@ -452,8 +454,8 @@ noscript p {
 
 .tab {
   flex: 1 0 auto;
-  padding: 0.35rem 0.45rem;
-  font-size: 0.88rem;
+  padding: 0.35rem 0.4rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--muted);
   background: none;
