@@ -1,3 +1,7 @@
+# Unreleased
+
+- Add Flag the World, a game to learn the flags, capitals and places of 197 countries, and link it from the demo page
+
 # 7.10.0
 
 - Publish to npm and create the GitHub release automatically when a version bump lands on main (#1565)
