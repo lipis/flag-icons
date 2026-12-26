@@ -652,14 +652,15 @@ export class Globe {
 
   #drawNames(projection) {
     const { names, marks, capital } = this.#scene;
+    const around = ({ x, y, radius }) => [
+      x - radius,
+      y - radius,
+      x + radius,
+      y + radius,
+    ];
     const taken = this.#places
       .filter((place) => place.path && place.marker?.radius > 5)
-      .map(({ marker: { x, y, radius } }) => [
-        x - radius,
-        y - radius,
-        x + radius,
-        y + radius,
-      ]);
+      .map((place) => around(place.marker));
     const free = (box) =>
       taken.every(
         (other) =>
@@ -701,6 +702,7 @@ export class Globe {
           marks.has(b.id) - marks.has(a.id) ||
           b.size - a.size,
       );
+    const marked = this.#places.filter((place) => marks.has(place.id));
     for (const place of wanted) {
       // Some names have to be there, the others only if there is room
       const must = marks.has(place.id) || place === hovered;
@@ -711,33 +713,73 @@ export class Globe {
       const room = place.size * 2 * projection.zoom;
       if (!asked && !place.marker && width > room * 1.3) continue;
       if (!asked && place.marker && place.marker.radius < 8) continue;
-      let { x, y } = place.spot;
-      const beside = place.marker || width > room;
-      const offset = (place.marker?.radius ?? room / 2) + 6;
-      const spots = beside
-        ? [
-            [x + offset + width / 2, y],
-            [x - offset - width / 2, y],
-            [x, y - offset - 8],
-            [x, y + offset + 9],
-          ]
-        : [
-            [x, y],
-            [x, y - 18],
-            [x, y + 18],
-          ];
-      const boxes = spots.map(([left, top]) => [
-        left - width / 2 - 2,
-        top - size / 2 - 1,
-        left + width / 2 + 2,
-        top + size / 2 + 1,
+      const { x, y } = place.spot;
+      const beside = place.marker || width > room * 1.3;
+      const [left, top, right, bottom] = place.marker
+        ? around(place.marker)
+        : place.box;
+      const sides = [
+        [right + 6 + width / 2, y],
+        [left - 6 - width / 2, y],
+      ];
+      const ends = [
+        [x, top - 5 - size / 2],
+        [x, bottom + 6 + size / 2],
+      ];
+      const spots = place.marker
+        ? [...sides, ...ends]
+        : beside
+          ? [...ends, ...sides]
+          : [
+              [x, y],
+              [x, y - 18],
+              [x, y + 18],
+            ];
+      const boxes = spots.map(([x, y]) => [
+        x - width / 2 - 2,
+        y - size / 2 - 1,
+        x + width / 2 + 2,
+        y + size / 2 + 1,
       ]);
-      let index = boxes.findIndex(free);
-      if (index < 0 && !must) continue;
-      index = Math.max(index, 0);
+      // A name belongs on its country or on the sea. On other land it would
+      // seem to name what is under it, unless it is next to a marker.
+      const flaws = boxes.map((box, i) => {
+        if (!free(box)) return 3;
+        if (!i && !beside) return 0;
+        if (!this.#covers(box, this.#places, place)) return 0;
+        return this.#covers(box, marked, place) ? 2 : 1;
+      });
+      const least = Math.min(...flaws);
+      if (!must && least > (place.marker ? 1 : 0)) continue;
+      const index = flaws.indexOf(least);
       taken.push(boxes[index]);
       this.#text(place.name, ...spots[index], size, "center");
     }
+  }
+
+  // Checks if the name of a place would be on one of these other places here.
+  // It may touch them with a corner.
+  #covers([left, top, right, bottom], places, own) {
+    const { ratio } = this.#size;
+    let hits = 0;
+    for (const part of [0, 0.25, 0.5, 0.75, 1]) {
+      const x = left + (right - left) * part;
+      for (const y of [top, bottom]) {
+        hits += places.some(
+          (place) =>
+            place !== own &&
+            place.path &&
+            this.#context.isPointInPath(
+              place.path,
+              x * ratio,
+              y * ratio,
+              "evenodd",
+            ),
+        );
+        if (hits > 1) return true;
+      }
+    }
+    return false;
   }
 
   #text(text, x, y, size, align) {
