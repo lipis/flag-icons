@@ -1,6 +1,6 @@
 # Unreleased
 
-- Add Flag the World, a game to learn the flags, capitals and places of 197 countries, and link it from the demo page
+- Add Flag the World, a game to learn the flags, capitals and places of 197 countries, and link it from the demo page (#1568)
 
 # 7.10.0
 
