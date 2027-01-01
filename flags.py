@@ -1,14 +1,6 @@
-import os
 import json
-
-flags_dir = os.path.join("flags", "1x1")
-
-files = []
-for (dirpath, dirnames, filenames) in os.walk(flags_dir):
-    files.extend(filenames)
-    break
-
-file_codes = [name.replace(".svg", "") for name in files if name.find(".svg") > 0]
+import xml.etree.ElementTree as ET
+from pathlib import Path
 
 country_json = open("country.json")
 flags = json.load(country_json)
@@ -20,17 +12,43 @@ with open("country.json", "w", encoding='utf8') as output:
 
 all_good = True
 
-# Check if all files have names
-for code in file_codes:
-    if code not in country_codes:
-        print("Code not found in country.json:", code)
-        all_good = False
+for size in ("1x1", "4x3"):
+    directory = Path("flags") / size
+    files = {path.stem: path for path in sorted(directory.glob("*.svg"))}
 
-# Check if all countries have files
-for code in country_codes:
-    if code not in file_codes:
-        print("Flag icon not found for:", code)
-        all_good = False
+    for code in country_codes:
+        if code not in files:
+            print("Flag icon not found:", directory / f"{code}.svg")
+            all_good = False
+
+    # The two sizes of a flag intentionally share IDs.
+    seen_ids = {}
+    for code, path in files.items():
+        if code not in country_codes:
+            print("Code not found in country.json:", path)
+            all_good = False
+
+        try:
+            root = ET.parse(path).getroot()
+        except ET.ParseError as error:
+            print(f"{path}: {error}")
+            all_good = False
+            continue
+
+        expected_id = f"flag-icons-{code}"
+        if root.get("id") != expected_id:
+            print(f"{path}: expected root ID '{expected_id}'")
+            all_good = False
+
+        for element in root.iter():
+            svg_id = element.get("id")
+            if svg_id is None:
+                continue
+            if svg_id in seen_ids:
+                print(f"{path}: duplicate ID '{svg_id}', also in {seen_ids[svg_id]}")
+                all_good = False
+            else:
+                seen_ids[svg_id] = path
 
 
 if all_good:
